@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+# Copyright (C) 2026 The YouNiXNU Project
+
+schema_version = 1
+
+[board]
+boot_chain = "edk2-uefi"
+image_format = "android-bootimg-v4"
+defconfig = "pong_macos_defconfig"
+config_fragments = []
+boot_args = [
+    "-v",
+    "debug=0x14e",
+    "kt_fixed_zones=120",
+    "use_contiguous_hint=0",
+    "timebase-hz=24000000",
+    "cs-lazy=1",
+    "smp=1",
+    "armcpu-self-ipi=1",
+    "armcpu-edge=1",
+    "offline-legacy-register=1",
+    "offline-legacy-gop=1",
+    "offline-legacy-unit-scale=2",
+    "offline-legacy-pm=1",
+    "offline-legacy-validate=1",
+    "offline-legacy-transfer=1",
+    "offline-legacy-cpu-present=1",
+    "offline-legacy-phase=4",
+    "no-lc=1",
+    "vsync=120",
+    "dpu-scanout=2",
+    "pong-portrait=1",
+    "fb-half=2",
+    "fb-bgra=1",
+    "ca-triple-buffer=1",
+    "ci-mps=0",
+    "gpu-owned-coherent=1",
+    "gop-no-flush=1",
+    "pong_dpu_keepawake=1",
+    "pong_adreno_start=1",
+    "pong_metal=1",
+    "gpu-addon=1",
+    "gpu-prime-system=1",
+    "pong_ufs_readwrite=1",
+    "data-persist=2",
+    "pong_data_require_persist=1",
+    "wdt=-1",
+    "pong_usb=1",
+    "pong_usb_keyboard=1",
+    "pong_usb_host=1",
+    "pong_adsp=2",
+    "pong_wifi=1",
+    "pong_bluetooth=1",
+    "pong_battery=1",
+    "pong_audio=1",
+    "pong_slpi=1",
+    "pong_backlight=1",
+    "pong_panic_rec=1",
+    "pong_video=1",
+    "vt-av1=0",
+    "pong_cpu_policy=1",
+    "pong_gpu_lock_max=0",
+    "pong_mem_max=1",
+    "pong_gpu_spin_us=120",
+    "pong_gpu_hwcg=1",
+    "pong_ufs_spin=120",
+    "pong_modem=1",
+]
+
+[board.partition_layout]
+payload_volume = "PONGESP"
+payload_size_mib = 256
+ramdisk_max_bytes = 117440512
+bootimg_header_version = 4
+userdata_first_lba = 4272712
+userdata_last_lba = 123355370
+userdata_lba_bytes = 4096
+
+[kernel]
+source_path = "kernel/common"
+configuration = "DEVELOPMENT"
+target_arch = "arm64e"
+build_entry = "build/bin/uni-legacy-kernel"
+make_args = [
+    "ARCH_CONFIGS=ARM64",
+    "MACHINE_CONFIGS=BCM2837",
+    "KERNEL_CONFIGS=DEVELOPMENT",
+    "SDKROOT=iphoneos",
+    "ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG=arm64e",
+    "RC_DARWIN_KERNEL_VERSION=25.5.0",
+    "RC_PROJECT_SOURCE_VERSION=12377.121.6",
+    "BUILD_LTO=0",
+    "BOUND_CHECKS=0",
+    "UBSAN_MINIMAL_RUNTIME=DEBUG",
+    "BUILD_WERROR=0",
+    "ZERO_AR_DATE=1",
+]
+extra_cflags = [
+    "-Wno-reserved-identifier",
+    "-Wno-pre-c11-compat",
+    "-Wno-missing-designated-field-initializers",
+    "-Wno-suggest-override",
+    "-Wno-unnecessary-virtual-specifier",
+    "-Wno-suggest-destructor-override",
+    "-Wno-ms-bitfield-padding",
+    "-DXNU_ARM64_16K_PAGES=1",
+    "-DXNU_NATIVE_PAN=1",
+    "-DXNU_SOURCE_CORECRYPTO14=1",
+    "-DXNU_BOOT_PROGRESS=0",
+]
+arm64_link_addr = "0xfffffff007004000"
+arm64_plkseg_addr = "0xfffffff004004000"
+large_memory_define = "-UARM_LARGE_MEMORY"
+
+[dtb]
+dts = "dts/pong.dts"
+include_dirs = ["dts", "hardware/qcom/sm8475/dts"]
+adt_pipeline = "external/unixnu/scripts"
+adt_config = "adt/macos27.toml"
+required_inputs = ["dts/pong.dts", "hardware/qcom/sm8475/dts/sm8475.dtsi"]
+normalizations = ["/device-tree/chosen/random-seed"]
+
+[components.embedded_components]
+RamBlock = "build-pong-macos-storage.py"
+SoftwareAES = "build-pong-macos-aes.py"
+AppleKeyStoreState = "build-pong-macos-keystore.py"
+
+[vars]
+LEGACY_BOARD_REPO_COMMIT = "db67d3c7775fb04e25219a67fe55dba634c37d49"
+LEGACY_BOARD_TOML_SHA256 = "004a73e242ad0af0bc27c19b91f32cf92ccdd0e2a5ded7cf93a29de056519d02"
+LEGACY_DEFCONFIG_SHA256 = "3f8b379e2e49cc0a7d9a85b7610643b8e66a451d5f9f6ad8222d9e9911682721"
+LEGACY_PAYLOAD_VOLUME = "PONGESP"

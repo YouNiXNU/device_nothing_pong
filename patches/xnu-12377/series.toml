@@ -1,0 +1,457 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+# Copyright (C) 2026 The YouNiXNU Project
+# Ordered device-private XNU patch series for Nothing Phone (2) (pong, SM8475).
+# Aligned against YouNiXNU kernel/common (uck-12377) and profiles/os/patches/macos27.toml.
+# Patch files preserve original upstream authorship and licenses verbatim.
+
+schema_version = 1
+device = "pong"
+xnu = "xnu-12377"
+
+[[patch]]
+file = "zzye-sheng-cpu-idle.patch"
+sha256 = "95f57fb9994796c3de2429fe82b6a521620b9f13b83e29eba12185f5ada4da86"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/zzye-sheng-cpu-idle.patch@db67d3c7775f"
+
+[[patch]]
+file = "source-storage-runtime.patch"
+sha256 = "25c377c60db417b15fcc137acf380f0319cbff9d5ba012af1907f3485602b584"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/source-storage-runtime.patch@db67d3c7775f"
+
+[[patch]]
+file = "sheng-native-4k-compat.patch"
+sha256 = "acfe8a2911a96ce99172e95d2c7d77762b936fe8205c837317c95e11b8e4804f"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/sheng-native-4k-compat.patch@db67d3c7775f"
+
+[[patch]]
+file = "vmwait-dyld-pager-source-release.patch"
+sha256 = "468c8f4806a6601402d588829ce332c961dba05157ff0e08a218803e67d5a65e"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/vmwait-dyld-pager-source-release.patch@db67d3c7775f"
+
+[[patch]]
+file = "zzzzzz-sheng-latency-trace.patch"
+sha256 = "b23dc32122ec302e0bda94da9b6a4414eb63fbd18870b078a8f08ef6f5d7736c"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/zzzzzz-sheng-latency-trace.patch@db67d3c7775f"
+
+[[patch]]
+file = "zzzzzzzzz-sheng-unnest-trace.patch"
+sha256 = "548550b562cec1f355041cbeacc648ce2df17fdd011598afab19ca058b13b98a"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/zzzzzzzzz-sheng-unnest-trace.patch@db67d3c7775f"
+
+[[patch]]
+file = "sheng-main-thread-profile.patch"
+sha256 = "3963c390c07b2c266100667e6039920f8bed108ce71c0844e1a88ec81ad3c9af"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/sheng-main-thread-profile.patch@db67d3c7775f"
+
+[[patch]]
+file = "zzzzzzzzzz-sheng-sigp-reinit-assert.patch"
+sha256 = "e12a9235c2af157d3f10658f3599589e73b612895b8feddf7eb0a35171871aeb"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/zzzzzzzzzz-sheng-sigp-reinit-assert.patch@db67d3c7775f"
+
+[[patch]]
+file = "stock-system-policy.patch"
+sha256 = "637279b166f77a839e479eff71fb3d86725b5060cc060f35c7f24616fd2d34ea"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/stock-system-policy.patch@db67d3c7775f"
+
+[[patch]]
+file = "sm8475-machine-flags.patch"
+sha256 = "5148aabcaaad87d20d9e1436d5b7e47682c1f94fd92d82365724f320d53a975b"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/sm8475-machine-flags.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-lse-atomics.patch"
+sha256 = "5c203c73a63869060fe22056c80b7cdb921c7d10ab1650cb841909214abd9f24"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-lse-atomics.patch@db67d3c7775f"
+
+[[patch]]
+file = "native-requested-recovery-sync.patch"
+sha256 = "a197d5ffc769bdf9fce302796607f64563fa26b119d50c235af6b53c08e6f1d8"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/native-requested-recovery-sync.patch@db67d3c7775f"
+
+[[patch]]
+file = "xcrun-path.patch"
+sha256 = "945cc6b28e68b3d6cb63ca97adc177ec1a766daf2f13c7caa38a9faa63dcfe3d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/xcrun-path.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-software-aes-start.patch"
+sha256 = "04eda5839cc4f509e173f0ce9559b95cd81d4736d01f10828ec4207c6486fc7b"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-software-aes-start.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-remove-unowned-exit-trace.patch"
+sha256 = "048c52b95da2f06d46f86fafa98ee7b4a36da98f4a806dd2f2649ebe6dfae2d7"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-remove-unowned-exit-trace.patch@db67d3c7775f"
+
+[[patch]]
+file = "sheng-platform-sleep.patch"
+sha256 = "fa70fe3346ab66f5c2a28ce1adfcd41ee770cb165a7080dc6fdf4541550cd033"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/sheng-platform-sleep.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-physical-buttons-start.patch"
+sha256 = "1c69e046d21ffe469814a999dfa0c0402c5c5b38d50699b448af2ebfbac41118"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-physical-buttons-start.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-gop-start.patch"
+sha256 = "c75221e943236be43890439c61199a8566cc1bff3bd7894f07e6a2d86dbf3012"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-gop-start.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-usb-console.patch"
+sha256 = "be8f8b21473179f083017b3b865b9d09513e49512f6be1b93f4180afaaada60e"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-usb-console.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-usb-power-queue-evidence.patch"
+sha256 = "27e3bad33c97de1b753ebe98af880d11b27ed1e3f7c21e04f65bddc2538d72eb"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-usb-power-queue-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-pm-active-event-sources.patch"
+sha256 = "7594e6ab4dbc521c2e8df76483dabe277596427a51cb2f8293ed957f47091c9d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-pm-active-event-sources.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-interrupt-event-source-active.patch"
+sha256 = "3c91cf480e23138dc576ada3785bb81fa1cd06abe6a9ec78ebabceb99ca9bce9"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-interrupt-event-source-active.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-usb-host-port-callbacks.patch"
+sha256 = "9fcbee1f842cab2b1801a61ee9b094bcffa3b42575a38e189c9b252e6a964ddc"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-usb-host-port-callbacks.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-bootstrap-handoff.patch"
+sha256 = "6b8fa6997d366068eed68dc3773c61d36d61b573ba8d65eb06e0452c654903b3"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-bootstrap-handoff.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-bootstrap-mmu-record.patch"
+sha256 = "0e231565cd13dca9cfb9a1c7070dea5f80399c9d7d5b52ccdc692a74095bb63a"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-bootstrap-mmu-record.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-early-console-handoff.patch"
+sha256 = "98b8416f8959e0f2bdbb099aabea868f0a1365d8cc5a6e336696d3fc12a9bc3a"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-early-console-handoff.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-native-console-evidence.patch"
+sha256 = "7a9c6375c79ee5dd890b1a3f047c74febc6852e28e520ae2af0eb903e24ec13b"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-native-console-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-early-sync-ramoops.patch"
+sha256 = "143bf434c1769e6d0e6b186ce2b89acf6e637046b63bf74544919238cdbb6c18"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-early-sync-ramoops.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-persistent-startup-checkpoints.patch"
+sha256 = "a4cb47592d4f3c55b6490090eb25c228b0bb085905bbfe860a202b0ebb690919"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-persistent-startup-checkpoints.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-virtual-timer-only.patch"
+sha256 = "fe4b6a62d5d8252e96548f55053a8250f102cc6d76a82be13fdec798f3fd0bee"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-virtual-timer-only.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-linux-iig-ptrauth.patch"
+sha256 = "ffb539fc34c36d40a5ddcaaee0f3c8f88d7968e1a113a786d15d875e1e634a61"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-linux-iig-ptrauth.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-panic-recovery.patch"
+sha256 = "b4921b7be4411646826f7a0d78ac6f5c84d88edecd99e2153a972bfc8c57c599"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-panic-recovery.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-zone-exhaustion-evidence.patch"
+sha256 = "0508418e2f2022bc114091a710f8a4d3d03493ff2086396bc449e0de3e1085c9"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-zone-exhaustion-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-kernel-text-policy.patch"
+sha256 = "3f658606a0fbaa01696ad042c02157d87d307212e74a00c6f37ca0c7c91e013b"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-kernel-text-policy.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-apfs-boot-evidence.patch"
+sha256 = "ae048738376de4659bb9147d43612f6f02bde9eb82e36822e93c830e1b24823d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-apfs-boot-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-volatile-data-sysctl.patch"
+sha256 = "d43bb94c26b559094ec23e1e37d19058cd9e718a8a71015bcc3fa3b1c22443b7"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-volatile-data-sysctl.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-persistent-setup-account.patch"
+sha256 = "3237220f88db05f5e8e96c88760b0f869b488098e7601ed95352b17657bb5e96"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-persistent-setup-account.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-pid1-startup-checkpoints.patch"
+sha256 = "09fde1d4a38aac55c726a3187828ef866044a6088c07965fac572d0fe07a608d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-pid1-startup-checkpoints.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-pid1-user-handoff.patch"
+sha256 = "1d68787486fdff9249ab2852e9730d53ded50d269065f6ee1d98a45b1d304f5d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-pid1-user-handoff.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-shared-cache-startup.patch"
+sha256 = "47503cef07c56b57358d34b0aa7b0bed18da95bfd604601c519188cea929e495"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-shared-cache-startup.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-native-watchdog-start.patch"
+sha256 = "3045b87931db452e84add1812ac3a9d60490099cd2a27a809ea8e9878b5cfe58"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-native-watchdog-start.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-ui-startup-evidence.patch"
+sha256 = "65ecd6fa12b00b2df3cb2e30a477edf759ecd1baa6ddd99b9ab47450240a8564"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-ui-startup-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-reset-evidence.patch"
+sha256 = "53dc3ef274b42e64c6ddd288363040d3adfcac932e4a87a76c56b26467ffc23d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-reset-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-network-start.patch"
+sha256 = "870639d5d1ee3a217e28a12985e0224861a5f180e6665acee6f694405de8b629"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-network-start.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-display-method-evidence.patch"
+sha256 = "8625f38c8a52c984fe5cc688c0e5b6e8dded60a217b55deb1f939c14d4aec1fc"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-display-method-evidence.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-serial-reboot.patch"
+sha256 = "9a81aac12177412e4797b2c7c62fb2d885c7fe1650128edaab4a4771d5d7dab9"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-serial-reboot.patch@db67d3c7775f"
+
+[[patch]]
+file = "pong-gpu-bundle-stale-dylib-cleanup.patch"
+sha256 = "d1dfe5308614d1b76796ffaad3ce6062baf607a7540717cf93099340fde047e3"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-gpu-bundle-stale-dylib-cleanup.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-stage12-diag.patch"
+sha256 = "a1970f98bfe0acf98b8c2310ac9771cc34ff0ff2e6c2a0e6c61641b5efa10135"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-stage12-diag.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-panic-bt.patch"
+sha256 = "d1675c8b741d0d1c01f0d4489418143d610f653676d554e1636e9df90e2db836"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-panic-bt.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-ws-abort-diag.patch"
+sha256 = "9a7880873bf92c838a2b368f4b7135bc5a41db9d8c7003faf83db2c63128160d"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-ws-abort-diag.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-bluetooth-runtime.patch"
+sha256 = "1db726b1ae76f7937741f082e8347b26ddc6c6de502918e521167009f7b2bb69"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-bluetooth-runtime.patch@db67d3c7775f"
+
+[[patch]]
+file = "zzyf-sheng-amp.patch"
+sha256 = "07abb7ce25c626ddc37069ecc9e168b85a1da8e02b42b19649a10f667aa5a56b"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/zzyf-sheng-amp.patch@db67d3c7775f"
+
+[[patch]]
+file = "zzzzzzzzzzz-sheng-edge-matrix.patch"
+sha256 = "2860a8aca82f4f1248669834ed44e27fe3fe04e0f8110dd8b379aead2d1748f2"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/zzzzzzzzzzz-sheng-edge-matrix.patch@db67d3c7775f"
+
+[[patch]]
+file = "sheng-edge-prime-cpu.patch"
+sha256 = "1b6afc1250d74c63069abdde822f6bb2dbbc7b43b0907f0708d1edec0cb1167f"
+reason = "Shared sheng-origin XNU patch required by Pong (order-sensitive with Pong device patches); retained in device/nothing/pong downstream series until commonized."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/sheng/sheng-edge-prime-cpu.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-compat-lib-mount.patch"
+sha256 = "774022e5f60c9a8fcb9d8bde928c2bbc3363db66747366247700e7cad0b44c39"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-compat-lib-mount.patch@db67d3c7775f"
+
+[[patch]]
+file = "macos-vmm-hide-wildcard.patch"
+sha256 = "6a64a3ab98afe6cba7307a51ad0344f8f410f59129a31a7dc1af6e8890167f2c"
+reason = "Nothing Phone (2) (pong) device-specific XNU patch; retained in device/nothing/pong downstream patch series."
+owner = "pong-maintainers"
+review_when = "Re-evaluate on UCK upgrade or when equivalent upstream/SoC support lands"
+origin = "UniXNU-pong:patches/xnu-macos27/pong/macos-vmm-hide-wildcard.patch@db67d3c7775f"

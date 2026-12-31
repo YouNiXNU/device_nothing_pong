@@ -1,0 +1,225 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+# Copyright (C) 2026 The YouNiXNU Project
+
+schema_version = 1
+
+[[product]]
+name = "uni_pong"
+device = "pong"
+supported_releases = ["macos27"]
+allowed_base_variants = ["global:reference"]
+defconfig = "pong_macos_defconfig"
+kernel_configuration = "DEVELOPMENT"
+soc_patch_series = "patches/xnu-12377/series"
+patch_series = "patches/xnu-12377/series.toml"
+
+[product.vars]
+LEGACY_BASELINE_ID = "pong-macos27-ref"
+LEGACY_ADT_PATH = "schema_version=2:devicetree.py"
+
+[product.releases.macos27]
+defconfig = "pong_macos_defconfig"
+components = [
+    "ArmDTPlatform",
+    "ArmCpu",
+    "XnuPrelink",
+    "DarwinBoot",
+    "RamBlock",
+    "VerifiedRoot",
+    "SoftwareAES",
+    "AppleKeyStoreState",
+    "GopFramebuffer",
+]
+archive_order = [
+    "build-corecrypto-14.py",
+    "build-corecrypto-14.py --namespace",
+    "component:ArmDTPlatform",
+    "component:ArmCpu",
+    "build-libpthread-kernel.py",
+    "build-pong-macos-storage.py",
+    "build-pong-macos-aes.py",
+    "build-pong-macos-keystore.py",
+    "build-pong-macos-hid.py",
+    "build-pong-macos-display.py",
+    "build-pong-macos-a730.py",
+    "build-pong-macos-cdc.py",
+    "build-pong-macos-usb-host.py --boot-firmware",
+    "build-pong-macos-network.py",
+    "build-pong-macos-cellular.py",
+    "build-pong-macos-bluetooth.py --boot-firmware",
+    "build-pong-macos-video.py",
+    "build-pong-macos-npu.py",
+]
+soc_patch_series = "patches/xnu-12377/series"
+patch_series = "patches/xnu-12377/series.toml"
+dts = "dts/pong.dts"
+include_dirs = ["dts", "hardware/qcom/sm8475/dts"]
+adt_pipeline = "external/unixnu/scripts"
+adt_config = "adt/macos27.toml"
+normalizations = ["/device-tree/chosen/random-seed"]
+
+[product.releases.macos27.prelink]
+tool = "kits/XnuPrelink/emit_prelink.py"
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+slide = "0"
+early_security_init = "com.apple.driver.AppleMobileFileIntegrity=0xfffffe0009840dd4"
+roots = [
+    "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+    "com.apple.AppleFSCompression.AppleFSCompressionTypeDataless",
+    "com.apple.driver.AppleARMPlatform",
+    "com.apple.driver.AppleARMWatchdogTimer",
+    "com.apple.driver.AppleAudioClockLibs",
+    "com.apple.driver.AppleCredentialManager",
+    "com.apple.driver.AppleEffaceableStorage",
+    "com.apple.driver.AppleIISController",
+    "com.apple.driver.AppleM2ScalerCSCDriver",
+    "com.apple.driver.AppleMobileFileIntegrity",
+    "com.apple.driver.ApplePMGR",
+    "com.apple.driver.IODARTFamily",
+    "com.apple.filesystems.apfs",
+    "com.apple.filesystems.hfs.kext",
+    "com.apple.iokit.CoreAnalyticsFamily",
+    "com.apple.iokit.IOAVFamily",
+    "com.apple.iokit.IOAudio2Family",
+    "com.apple.iokit.IOCECFamily",
+    "com.apple.iokit.IOCryptoAcceleratorFamily",
+    "com.apple.iokit.IOGPUFamily",
+    "com.apple.iokit.IOHDCPFamily",
+    "com.apple.iokit.IOMobileGraphicsFamily",
+    "com.apple.iokit.IOReportFamily",
+    "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+    "com.apple.iokit.IOStorageFamily",
+    "com.apple.iokit.IOSurface",
+    "com.apple.kec.Libm",
+    "com.apple.kec.corecrypto",
+    "com.apple.kext.AppleMatch",
+    "com.apple.kext.CoreTrust",
+    "com.apple.security.AppleImage4",
+    "com.apple.security.sandbox",
+    "com.apple.security.quarantine",
+    "com.apple.AppleSystemPolicy",
+    "com.apple.iokit.IOHIDFamily",
+    "com.apple.iokit.IOTimeSyncFamily",
+    "com.apple.plugin.IOgPTPPlugin",
+    "com.apple.driver.AppleDiskImages2",
+    "com.apple.driver.DiskImages",
+    "com.apple.driver.DiskImages.FileBackingStore",
+    "com.apple.driver.DiskImages.KernelBacked",
+    "com.apple.driver.DiskImages.RAMBackingStore",
+    "com.apple.driver.DiskImages.ReadWriteDiskImage",
+    "com.apple.driver.DiskImages.UDIFDiskImage",
+    "com.apple.driver.AppleMultitouchDriver",
+    "com.apple.iokit.IONetworkingFamily",
+    "com.apple.iokit.IOUSBDeviceFamily",
+    "com.apple.driver.AppleUSBXDCI",
+    "com.apple.driver.AppleUSBDeviceMux",
+    "com.apple.iokit.IOUSBHostFamily",
+    "com.apple.driver.usb.AppleUSBXHCI",
+    "com.apple.driver.usb.AppleUSBHub",
+    "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+    "com.apple.driver.usb.IOUSBHostHIDDevice",
+    "com.apple.iokit.IOUSBMassStorageDriver",
+    "com.apple.iokit.IOSCSIArchitectureModelFamily",
+    "com.apple.iokit.IOSCSIBlockCommandsDevice",
+    "com.apple.iokit.IOBluetoothFamily",
+    "com.apple.iokit.IO80211Family",
+    "com.apple.iokit.EndpointSecurity",
+    "com.apple.driver.AppleHIDKeyboard",
+    "com.apple.driver.AppleTopCaseHIDEventDriver",
+    "com.apple.driver.AppleInputDeviceSupport",
+    "com.apple.iokit.IOGraphicsFamily",
+    "com.apple.driver.driverkit.serial",
+    "com.apple.UVCService",
+    "com.apple.driver.AppleFDEKeyStore",
+    "com.apple.filesystems.lifs",
+    "com.apple.kec.Compression",
+    "com.apple.kext.triggers",
+    "com.apple.filesystems.smbfs",
+    "com.apple.driver.FairPlayIOKit",
+    "com.apple.driver.AppleTopCaseDriverV2",
+    "!com.apple.driver.AppleOnboardSerial",
+    "!com.apple.driver.AppleSMC",
+    "!com.apple.driver.AppleSEPManager",
+    "!com.apple.driver.IOSlaveProcessor",
+]
+
+[product.releases.macos27.legacy_adapter]
+legacy_scripts_root = "external/unixnu/scripts"
+script_overlays = ["external/unixnu-pong/scripts"]
+xnu_work_rel = ".cache/xnu-work"
+device_dir_rel = "external/unixnu-pong"
+os_profile_rel = "profiles/os/macos-27.3-26C5035r/profile.toml"
+bootstrap_command = ["bash", "scripts/build-xnu-4k-baseline.sh"]
+bootstrap_required_outputs = [
+    "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/startup.o.json",
+    "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/link.filelist",
+]
+bootstrap_required_any_of = [[
+    ".cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/kern/clock.h",
+    ".cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/kern/clock.h",
+]]
+pre_archive_scripts = ["scripts/prepare-storage-headers.py"]
+link_command = ["bash", "scripts/build-xnu-4k-baseline.sh"]
+raw_kernel_output = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
+prelink_enabled = true
+cow_dir_entries = [
+    "external/drivers/Ath12kWifi",
+    "external/drivers/QcaBluetooth",
+    "external/drivers/QcomIris",
+    "external/drivers/UniXNU-Cellular",
+]
+
+[product.releases.macos27.legacy_adapter.symlink_dir_contents]
+drivers = ["external/drivers"]
+kits = ["external/kits"]
+refer = ["external/refer"]
+
+[product.releases.macos27.legacy_adapter.device_symlink_dir_contents]
+drivers = ["external/drivers"]
+
+[product.releases.macos27.legacy_adapter.symlink_maps]
+"components.toml" = "external/unixnu/components.toml"
+"package" = "external/unixnu/package"
+"patches" = "external/unixnu/patches"
+"profiles" = "external/unixnu/profiles"
+"kits/pong" = "external/unixnu-pong/package"
+
+[product.releases.macos27.legacy_adapter.bootstrap_env]
+XNU_BOOT_PROGRESS = "0"
+XNU_BOOTSTRAP = "1"
+
+[product.releases.macos27.legacy_adapter.ipsw]
+url = "https://updates.cdn-apple.com/2026FallSeed/53df7654-4865-4259-8dae-30177b76f104/UniversalMac_27.3_26C5035r_Restore.ipsw"
+build = "26C5035r"
+product = "Mac17,11"
+version = "27.3"
+device_class = "k114cap"
+chip_id = 24656
+board_id = 4
+kernelcache_sha256 = "d1003b5143ffd88439b4d45b6017f587171cfe6855660bed05370a2ea5db9fe9"
+jobs = 16
+
+[product.releases.macos27.legacy_adapter.env]
+UNIXNU_XNU_TARGET = "macosx"
+UNIXNU_XNU_ARCH = "arm64e"
+UNIXNU_IOS_VERSION = "27.0"
+UNIXNU_XNU_VERSION = "12377.121.6"
+UNIXNU_XNU_TAG = "xnu-12377.121.6"
+UNIXNU_XNU_COMMIT = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+UNIXNU_XNU_DARWIN = "25.5.0"
+UNIXNU_DRIVERKIT_TAG = "xnu-12377.121.6"
+UNIXNU_TRUSTCACHE_TAG = "xnu-8796.101.5"
+UNIXNU_AVAILABILITYVERSIONS_TAG = "AvailabilityVersions-157.2"
+UNIXNU_LIBPLATFORM_TAG = "libplatform-375.120.2"
+UNIXNU_LIBDISPATCH_TAG = "libdispatch-1542.100.32"
+UNIXNU_LIBPTHREAD_TAG = "libpthread-539.100.4"
+UNIXNU_IOSTORAGEFAMILY_TAG = "IOStorageFamily-337.100.1"
+UNIXNU_IOHIDFAMILY_TAG = "IOHIDFamily-2238.120.5"
+UNIXNU_ALLOW_MISSING_FIRMWARE = "1"
+UNIXNU_GENERATED_DIR = "{tree}/build/generated"
+
+[product.releases.macos27.vars]
+LEGACY_OS_PROFILE = "macos-27.3-26C5035r"
+LEGACY_DEVICE_PATCH_COUNT = 56
+LEGACY_PRELINK_ROOTS_COUNT = 77
+LEGACY_TEXT_FIXUPS_COUNT = 4

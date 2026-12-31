@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: BSD-2-Clause-Patent -->
+<!-- Copyright (C) 2026 The YouNiXNU Project -->
+<manifest>
+  <!-- Lightweight device + SoC manifest for Nothing Phone (2) (pong, SM8475).
+       Copy to .repo/local_manifests/pong.xml before running `repo sync`. -->
+  <remote name="chengdong" fetch="https://github.com/Chengdong-Yu" />
+
+  <project
+      name="device_nothing_pong"
+      path="device/nothing/pong"
+      remote="chengdong"
+      revision="main" />
+
+  <project
+      name="hardware_qcom_sm8475"
+      path="hardware/qcom/sm8475"
+      remote="chengdong"
+      revision="main" />
+</manifest>
