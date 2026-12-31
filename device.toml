@@ -20,6 +20,6 @@ dts_include_dirs = ["dts", "hardware/qcom/sm8475/dts"]
 platform = ["ArmDTPlatform", "ArmCpu"]
 
 [provenance]
-license_status = "BSD-2-Clause-Patent (top-level LICENSE; imported third-party DTS/patches preserve original licenses; UniXNU-Cellular is AGPL-3.0-only in external/drivers/UniXNU-Cellular)"
+license_status = "BSD-2-Clause-Patent (top-level LICENSE; imported third-party DTS/patches preserve original licenses; EthernetCellular is AGPL-3.0-only in external/drivers/EthernetCellular)"
 upstream_origin = "https://github.com/Chengdong-Yu/UniXNU-pong.git@db67d3c7775fb04e25219a67fe55dba634c37d49"
 notes = "Nothing Phone (2) (pong, SM8475 / Cape) macOS 27.3 (26C5035r) port migrated to YouNiXNU schema_version=1. Active ADT pipeline via external/unixnu/scripts devicetree.py."

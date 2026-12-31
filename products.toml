@@ -166,7 +166,7 @@ cow_dir_entries = [
     "external/drivers/Ath12kWifi",
     "external/drivers/QcaBluetooth",
     "external/drivers/QcomIris",
-    "external/drivers/UniXNU-Cellular",
+    "external/drivers/EthernetCellular",
 ]
 
 [product.releases.macos27.legacy_adapter.symlink_dir_contents]
