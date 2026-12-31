@@ -45,7 +45,7 @@ archive_order = [
     "build-pong-macos-cdc.py",
     "build-pong-macos-usb-host.py --boot-firmware",
     "build-pong-macos-network.py",
-    "build-pong-macos-cellular.py",
+    "build-pong-macos-cellular.py --skip-userland",
     "build-pong-macos-bluetooth.py --boot-firmware",
     "build-pong-macos-video.py",
     "build-pong-macos-npu.py",
@@ -175,7 +175,7 @@ kits = ["external/kits"]
 refer = ["external/refer"]
 
 [product.releases.macos27.legacy_adapter.device_symlink_dir_contents]
-drivers = ["external/drivers"]
+drivers = ["external/drivers", "external/unixnu-pong/drivers"]
 
 [product.releases.macos27.legacy_adapter.symlink_maps]
 "components.toml" = "external/unixnu/components.toml"
@@ -183,6 +183,7 @@ drivers = ["external/drivers"]
 "patches" = "external/unixnu/patches"
 "profiles" = "external/unixnu/profiles"
 "kits/pong" = "external/unixnu-pong/package"
+"drivers/ArmCpu" = "external/unixnu-pong/compat-drivers/ArmCpu"
 
 [product.releases.macos27.legacy_adapter.bootstrap_env]
 XNU_BOOT_PROGRESS = "0"
@@ -215,6 +216,22 @@ UNIXNU_LIBDISPATCH_TAG = "libdispatch-1542.100.32"
 UNIXNU_LIBPTHREAD_TAG = "libpthread-539.100.4"
 UNIXNU_IOSTORAGEFAMILY_TAG = "IOStorageFamily-337.100.1"
 UNIXNU_IOHIDFAMILY_TAG = "IOHIDFamily-2238.120.5"
+UNIXNU_AVAILABILITYVERSIONS_COMMIT = "149b1777f3e8c2133042d8e188f72e3adf6a7110"
+UNIXNU_LIBPLATFORM_COMMIT = "b7ed7cf5cf7dd12b98672435db2225a860f199d8"
+UNIXNU_LIBDISPATCH_COMMIT = "701f4d1a24ae9c6863901bbbb22624b7d1b87321"
+UNIXNU_LIBPTHREAD_COMMIT = "1f4f5265b319111142f1bf3a27d4484ef5a98314"
+UNIXNU_IOSTORAGEFAMILY_COMMIT = "7edb88fbae296fb7c8ce2f64e115e116e566d51c"
+UNIXNU_IOHIDFAMILY_COMMIT = "e31e90a24c27ad6cbe981650d12a1a4124065b03"
+UNIXNU_CORECRYPTO_2023_COMMIT = "11fba65b12d8830630e248dfa8344caf8b065f26"
+UNIXNU_ROOT_OS_UUID = "84581E99-85BE-4957-AC53-2947E887B3E4"
+UNIXNU_ROOT_OS_SHA256 = "40d8282eb8650da9b4d7437a981764c48d47ee4bdc5b8b362248f25ecbce0e70"
+UNIXNU_ROOT_SYSTEMOS_UUID = "6678E466-2F88-4C56-9408-DC7361BAA0BA"
+UNIXNU_ROOT_SYSTEMOS_SHA256 = "14330ed990fe7022114b10718f4defe3049d49b6e5d52fd3ac71a487541cd1f3"
+UNIXNU_ROOT_APP_UUID = "F2AEA010-C8EB-4AF8-92A9-4B90781CD668"
+UNIXNU_ROOT_APP_SHA256 = "797bb1e07e354e80e75d3be2658d8f586b343dbdc05cb93cb880e772ab0d23d1"
+XNU_OWNER_ROOT_VOLUME_UUID = "84581E99-85BE-4957-AC53-2947E887B3E4"
+XNU_OWNER_CACHE_VOLUME_UUID = "6678E466-2F88-4C56-9408-DC7361BAA0BA"
+XNU_OWNER_APP_VOLUME_UUID = "F2AEA010-C8EB-4AF8-92A9-4B90781CD668"
 UNIXNU_ALLOW_MISSING_FIRMWARE = "1"
 UNIXNU_GENERATED_DIR = "{tree}/build/generated"
 

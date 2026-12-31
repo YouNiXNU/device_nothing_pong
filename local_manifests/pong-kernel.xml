@@ -173,4 +173,14 @@
       revision="11fba65b12d8830630e248dfa8344caf8b065f26"
       upstream="main"
       clone-depth="1" />
+  <project
+      name="QcomBaseband"
+      path="external/drivers/QcomBaseband"
+      revision="22109ca67af785d751fa671517085ed6903aa885"
+      remote="unixnu" />
+  <project
+      name="VirtioMmioBlock"
+      path="external/drivers/VirtioMmioBlock"
+      revision="4e1013eb8c45077b57f8d38d61b389fe899ea1c3"
+      remote="unixnu" />
 </manifest>
