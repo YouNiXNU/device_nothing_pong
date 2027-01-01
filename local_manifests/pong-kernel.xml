@@ -9,7 +9,6 @@
        under external/ so managed repositories stay spotless (`git status` clean). -->
 
   <remote name="chengdong" fetch="https://github.com/Chengdong-Yu" />
-  <remote name="unixnu" fetch="https://github.com/UniXNU" />
   <remote name="apple-oss" fetch="https://github.com/apple-oss-distributions" />
   <remote name="onlya" fetch="https://github.com/ONLYA" />
   <remote name="microsoft" fetch="https://github.com/microsoft" />
@@ -34,13 +33,13 @@
       revision="main" />
 
   <!-- Companion Pong board drivers/scripts repo (supplies drivers/, scripts/, package/).
-       Pinned to current GitHub origin/main (c71373df); see README for unpushed local commits. -->
+       Pinned to open PR Chengdong-Yu/UniXNU-pong#6 (feat/younixnu-pong-build). -->
   <project
       name="UniXNU-pong"
       path="external/unixnu-pong"
       remote="chengdong"
-      revision="c71373dfefdae385ba695632e727197f48491b50"
-      upstream="main" />
+      revision="65d35d8c56db2b0add665b8443284c1bd62c4a87"
+      upstream="feat/younixnu-pong-build" />
 
   <!-- EthernetCellular (AGPL-3.0-only, standalone non-nested mount) -->
   <project
@@ -76,7 +75,7 @@
       path="external/drivers/GopFramebuffer"
       remote="unixnu"
       revision="9c23b508716d5aef18e2cbc319fcb7c8c1e00444" />
-  <!-- Upstream NativeMetal pin matching sheng-kernel.xml; Pong A730 local fork (pong/a730-r35) is not yet pushed. -->
+  <!-- Upstream NativeMetal pin matching sheng-kernel.xml; lacks Pong A730 target (local fork unpublished). -->
   <project
       name="NativeMetal"
       path="external/drivers/NativeMetal"
@@ -173,12 +172,19 @@
       remote="dmtf"
       revision="f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d" />
 
-  <!-- Device UEFI firmware (uefi-pong) and required submodules (flat non-nested paths) -->
+  <!-- Device UEFI firmware (uefi-pong PR #7) and required submodules (flat non-nested paths) -->
   <project
       name="uefi-pong"
       path="external/uefi-pong"
       remote="chengdong"
-      revision="e89cab12897cb859a7882a63f1d9984c6072cef4" />
+      revision="0956dea0a31cd4e20a161aef40ad0f1738c76b77"
+      upstream="fix/pong-initrd-modem-reservations" />
+  <project
+      name="Device-Binaries"
+      path="external/uefi-deps/Device-Binaries"
+      remote="project-silicium"
+      revision="8a0af9f69b01d126f016753f8909bf2d5b4ed3b0"
+      clone-depth="1" />
   <project
       name="mu_plus"
       path="external/uefi-deps/mu_plus"

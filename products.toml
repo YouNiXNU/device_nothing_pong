@@ -18,6 +18,7 @@ LEGACY_BASELINE_ID = "pong-macos27-ref"
 LEGACY_ADT_PATH = "schema_version=2:devicetree.py"
 
 [product.releases.macos27]
+config_fragments = ["configs/archives.config"]
 defconfig = "pong_macos_defconfig"
 components = [
     "ArmDTPlatform",
@@ -164,6 +165,7 @@ raw_kernel_output = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.developmen
 prelink_enabled = true
 cow_dir_entries = [
     "external/drivers/ArmCpu",
+    "external/drivers/DarwinBoot",
     "external/drivers/Ath12kWifi",
     "external/drivers/QcaBluetooth",
     "external/drivers/QcomIris",
@@ -186,6 +188,7 @@ drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm
 "kits/pong" = "external/unixnu-pong/package"
 
 [product.releases.macos27.legacy_adapter.driver_patches]
+"drivers/DarwinBoot" = ["patches/drivers/DarwinBoot/0001-pong-boot-handoff-and-dma.patch"]
 "drivers/ArmCpu" = ["patches/drivers/ArmCpu/0001-pong-armcpu-policy-and-spi-guard.patch"]
 "drivers/QcomIris" = ["hardware/qcom/sm8475/patches/drivers/QcomIris/0001-sm8475-iris2-vpu20-support.patch"]
 
@@ -252,6 +255,7 @@ edk2_repo = "external/edk2"
 nativemetal_repo = "external/drivers/NativeMetal"
 cow_dirs = [
     "external/drivers/ArmCpu",
+    "external/drivers/DarwinBoot",
     "external/drivers/Ath12kWifi",
     "external/drivers/QcaBluetooth",
     "external/drivers/QcomIris",
@@ -291,6 +295,7 @@ firmware_packages = [
 ]
 
 [product.releases.macos27.package.uefi_submodules]
+"Binaries" = "external/uefi-deps/Device-Binaries"
 "Common/Mu" = "external/uefi-deps/mu_plus"
 "Common/Mu_OEM_Sample" = "external/uefi-deps/mu_oem_sample"
 "Silicium-ACPI" = "external/uefi-deps/Silicium-ACPI"

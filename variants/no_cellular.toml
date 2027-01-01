@@ -13,3 +13,4 @@ archive_order = { remove = ["build-pong-macos-cellular.py --skip-userland"] }
 
 [kernel]
 boot_args = { remove = ["pong_modem=1"] }
+config_fragments = { remove = ["configs/archives.config"], add = ["configs/archives_no_cellular.config"] }

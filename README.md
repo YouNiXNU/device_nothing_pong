@@ -9,19 +9,21 @@
 
 Part of [YouNiXNU](https://github.com/YouNiXNU/manifest). Nothing Phone (2) (`pong`, SM8475 / Cape).
 
-Target: **macOS 27.3 (`26C5035r`)** (`uni_pong-macos27-reference`, 16K pages).
+Target: **macOS 27.3 (`26C5035r`)** (`uni_pong-macos27-reference` and `uni_pong-macos27-no_cellular`, 16K pages).
 
 SoC repository: [`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475_common) (`hardware/qcom/sm8475`).
 
-## Status
+## Open PR Dependencies
 
-| Feature | Status | Details |
-| --- | --- | --- |
-| Config & inputs (L1) | Verified | `m nothing` passes against `build` `49ece72b` |
-| XNU source tree (L2) | Verified | 100 UCK commits + 2 SoC + 77 OS + 56 device patches |
-| DTB & ADT (L3) | Verified | `hardware.dtb` (`df4d9e41b6ac`) and normalized ADT (`d12774fd180c`, 25 nodes); single-range DT boots on device |
-| Kernel & prelink (L4) | Verified | Clean Linux cross-build: 144 MiB `arm64e` `kernel.macho` + 18/18 driver archives |
-| Packaging & boot (L5) | Verified (temporary boot) | Boots macOS 27.3 via `fastboot boot` using YouNiXNU `kernel.macho`, `hardware.dtb`, `root-policies.bin`, and `bootimg` |
+Until the following pull requests merge, use `manifests/pong-standalone.xml` (additive `local_manifests/pong-kernel.xml` does not override `default.xml`):
+
+| Repo | PR | Pinned SHA | Purpose |
+| --- | --- | --- | --- |
+| `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) (Draft) | `c6a95b60daeae0e7d4bbb61dec30ccf41b241feb` | Accept `grub` `boot_menu_theme` in schema, CLI, and `legacy_package.py` |
+| `UniXNU/UniXNU` | [#460](https://github.com/UniXNU/UniXNU/pull/460) | `7fd05e5676005ab1cd72c398d67b8b0ffd1c1f4e` | GRUB boot menu theme, `auto_serial`, disjoint DRAM, `boot_files`, `arm64e` LSE series path fix |
+| `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) | `65d35d8c56db2b0add665b8443284c1bd62c4a87` | Flat `EthernetCellular` mount, `XNU_PONG_CELLULAR=0`, `PONG_SLPI_DIR`, `PONG_IRIS_DEPS`, `lp-sip0 = 2`, NPU updates |
+| `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd cap and modem/RMTFS reservations |
+| `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1) (optional) | `829e086c` default | Generic Linux cross-build patches; default `829e086c` already builds Pong |
 
 ## Layout
 
@@ -29,29 +31,51 @@ SoC repository: [`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475_co
 | --- | --- |
 | `device.toml` | Device identity and SM8475 (`sm8475_common`) platform reference |
 | `BoardConfig.toml` | Boot arguments, kernel entry, partition layout, and DTB/ADT config |
-| `products.toml` | `uni_pong` product definition (`macos27` kernel, prelink, `driver_patches`, `package`) |
+| `products.toml` | `uni_pong` product definition (`macos27`, `config_fragments`, `driver_patches`, `uefi_submodules`, `package`) |
+| `configs/pong_macos_defconfig` | Kernel defconfig (link archive lists split into `configs/archives*.config`) |
+| `configs/archives.config` / `archives_no_cellular.config` | Full (18 archives) vs `no_cellular` (17 archives) `CONFIG_XNU_EXTRA_LD_ARCHIVES` |
+| `variants/no_cellular.toml` | Disables `EthernetCellular` archive and `pong_modem=1` metadata (note: `legacy_package.py` does not rewrite `board.toml` `kernel_args` for variant removals) |
 | `dts/pong.dts` | Board DTS including `sm8475.dtsi` |
-| `adt/macos27.toml` | ADT and payload config (includes `lp-sip0 = 2`) |
-| `configs/pong_macos_defconfig` | Kernel defconfig |
+| `adt/macos27.toml` | ADT and payload config (`lp-sip0 = 2`) |
 | `patches/xnu-12377/` | 56 device-specific XNU patches and `series.toml` |
 | `patches/drivers/ArmCpu/` | Declarative CoW patch (`PongCpuPolicy.h`, 64 SPI slots, IRQ storm guard) |
-| `local_manifests/` | Local manifest fragments (`pong.xml`, `pong-kernel.xml`) |
+| `patches/drivers/DarwinBoot/` | Declarative CoW patch (`PongUsbOwnership.h`, boot handoff and DMA) |
+| `local_manifests/` | Additive overlays for `default.xml` (`pong.xml`, `pong-kernel.xml`) |
+| `manifests/pong-standalone.xml` | Complete standalone manifest pinning all open PR SHAs for fresh GitHub-only sync |
 
 ## Build
 
-### 1. Sync workspace
-
-Use `pong.xml` for lightweight L1-L3 checks, or `pong-kernel.xml` for kernel, prelink, and packaging:
+### 1. Sync from GitHub (fresh workspace)
 
 ```sh
+mkdir -p younixnu-pong && cd younixnu-pong
 repo init -u https://github.com/YouNiXNU/manifest -b main -m default.xml
-mkdir -p .repo/local_manifests
-curl -fsSL https://raw.githubusercontent.com/YouNiXNU/device_nothing_pong/main/local_manifests/pong-kernel.xml \
-  -o .repo/local_manifests/pong-kernel.xml
-repo sync
+curl -fsSL https://raw.githubusercontent.com/YouNiXNU/device_nothing_pong/main/manifests/pong-standalone.xml \
+  -o .repo/manifests/pong-standalone.xml
+repo init -m pong-standalone.xml
+repo sync --no-tags --no-clone-bundle -c -j6
 ```
 
-### 2. Configure and verify (L1-L3)
+Once the open PRs merge into `default.xml` and upstream `main`, use `local_manifests/pong-kernel.xml` as an additive overlay instead.
+
+### 2. Required User-Supplied Inputs
+
+Source repositories on GitHub do not redistribute proprietary firmware, Apple SDK/IPSW content, or local toolchains. Provide these via environment variables / local caches:
+
+- Linux cross toolchain (`clang`/`lld`/`cctools`, macOS SDK headers, `TianoCompress` for UEFI)
+- External OSS source caches (if building offline or behind restricted network):
+  - `apple-oss-distributions/Libc` (`899a3b2d52d95d75e05fb286a5e64975ec3de757`, sparse `include`)
+  - `llvm/llvm-project` (`58c46bae21181fb4240cf964461bea738d96d50e`, sparse `compiler-rt/lib/profile`, `compiler-rt/include/profile`)
+  - `apple-oss-distributions/IONetworkingFamily` (`bb910e2b458939f6b1f53c0fa6907f258b431ea4`)
+  - `gregkh/linux` (`458c6079fc1d41d564c37679c8ace02cd83ee817`, sparse `drivers/bus/mhi`, `drivers/net/wireless/ath/ath11k`, `drivers/soc/qcom`, `include`)
+  - Optional `PONG_IRIS_DEPS` pointing to cached `QcomIris/deps/linux` (otherwise fetched and SHA-256 verified by `fetch-sources.py`)
+- Proprietary Pong firmware & macOS `26C5035r` root/IPSW inputs:
+  - `adsp.mbn`, `wifi-fw/qca6490`, `bt-firmware`, `vpu20_4v.mbn` (`PONG_VIDEO_FIRMWARE`), `tfa98xx.cnt` (`PONG_AUDIO_CONTAINER`), `isc.dbr`, `data.dbr`
+  - `PONG_SLPI_DIR` containing `PongSlpiFirmware.z` and `PongSensorsSeed.z` (optional for kernel-only builds, required for ADT `boot_files`)
+  - `verified-root-26C5035r` (`App/`, `OS/`, `SystemOS/`) for L5 data/trust packaging
+  - Set `PONG_SHENG_ROOT=$PWD/external/refer/UniXNU-sheng`, `PONG_QCA_BLUETOOTH_DIR=$PWD/external/drivers/QcaBluetooth`, `PONG_WIFI_SHARED=$PWD/external/drivers/Ath12kWifi`, and `PONG_HID_EVENT_SERVICE_ABI` as needed
+
+### 3. Build (L1-L4)
 
 ```sh
 source build/envsetup.sh
@@ -59,19 +83,21 @@ lunch uni_pong-macos27-reference
 m nothing
 m dtb
 m kernel-prep
-```
-
-### 3. Build kernel (L4)
-
-```sh
 m -j16 kernel
 ```
 
-Output: `out/uni_pong-macos27/global__reference/kernel/obj/kernel.macho`.
+For the no-cellular variant:
 
-### 4. Packaging (L5)
+```sh
+lunch uni_pong-macos27-no_cellular
+m nothing
+m -j16 kernel
+```
 
-`[product.releases.macos27.package]` declares the YouNiXNU packaging layout (`uni-legacy-package`). Note that companion repo `UniXNU-pong` (`c71373df`), Pong's `NativeMetal` (`pong/a730-r35`) branch, and Pong's `DarwinBoot` `PongUsbOwnership.h` overlay are still tracked locally pending upstream sync; `boot_menu_theme` is set to `oc-like` to match `build/uni/schema.py`.
+### 4. UEFI & Packaging (L5)
+
+- `products.toml` mounts `external/uefi-deps/Device-Binaries` (`8a0af9f6`) at `Binaries` and applies `patches/drivers/DarwinBoot/0001-pong-boot-handoff-and-dma.patch` via CoW during both `m kernel` and `m package`.
+- **NativeMetal gap**: `pong-kernel.xml` / `pong-standalone.xml` pin upstream `UniXNU/NativeMetal` (`f9a06cd3`), which does not contain Pong's Adreno 730 target (local `pong/a730-r35` / `5bf4200` fork is unpublished). Supply a paired `--gpu-addon` and `--owner-trust-cache` for full L5 packaging.
 
 ## License
 

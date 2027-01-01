@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: BSD-2-Clause-Patent -->
+<!-- Copyright (C) 2026 The YouNiXNU Project -->
+<manifest>
+  <!-- Complete standalone manifest for Nothing Phone (2) (pong, SM8475) macos27.
+       Unlike local_manifests/pong-kernel.xml (additive overlay on default.xml),
+       this manifest pins open PR revisions for build#1, UniXNU#460, UniXNU-pong#6,
+       and uefi-pong#7 so a fresh workspace can sync solely from GitHub.
+       Once those PRs merge into default.xml / upstream main, prefer default.xml + pong-kernel.xml. -->
+
+  <remote name="younixnu" fetch="https://github.com/YouNiXNU" />
+  <remote name="unixnu" fetch="https://github.com/UniXNU" />
+  <remote name="chengdong" fetch="https://github.com/Chengdong-Yu" />
+  <remote name="apple-oss" fetch="https://github.com/apple-oss-distributions" />
+  <remote name="onlya" fetch="https://github.com/ONLYA" />
+  <remote name="microsoft" fetch="https://github.com/microsoft" />
+  <remote name="google" fetch="https://github.com/google" />
+  <remote name="devicetree-org" fetch="https://github.com/devicetree-org" />
+  <remote name="mipi-alliance" fetch="https://github.com/MIPI-Alliance" />
+  <remote name="dmtf" fetch="https://github.com/DMTF" />
+  <remote name="project-silicium" fetch="https://github.com/Project-Silicium" />
+  <remote name="openssl" fetch="https://github.com/openssl" />
+
+  <default remote="younixnu" revision="main" sync-j="4" />
+
+  <!-- Core platform repos (build#1 and UniXNU#460 pinned until merged) -->
+  <project
+      name="build"
+      path="build"
+      remote="younixnu"
+      revision="c6a95b60daeae0e7d4bbb61dec30ccf41b241feb"
+      upstream="feat/grub-boot-menu-theme" />
+  <project
+      name="kernel_common"
+      path="kernel/common"
+      remote="younixnu"
+      revision="829e086c13e38e1e62c42f493cbaf04dc31a3930"
+      upstream="uck-12377" />
+  <project
+      name="UniXNU"
+      path="external/unixnu"
+      remote="chengdong"
+      revision="7fd05e5676005ab1cd72c398d67b8b0ffd1c1f4e"
+      upstream="feat/generic-grub-arch-adt-lse" />
+
+  <project name="device_nothing_pong" path="device/nothing/pong" remote="younixnu" revision="main" />
+  <project name="sm8475_common" path="hardware/qcom/sm8475" remote="younixnu" revision="main" />
+  <project name="UniXNU-pong" path="external/unixnu-pong" remote="chengdong" revision="65d35d8c56db2b0add665b8443284c1bd62c4a87" upstream="feat/younixnu-pong-build" />
+  <project name="EthernetCellular" path="external/drivers/EthernetCellular" remote="chengdong" revision="a7533741a847d7a18b1546452c82338a0d5e67d6" upstream="main" />
+  <project name="AppleKeyStoreState" path="external/drivers/AppleKeyStoreState" remote="unixnu" revision="25b0619fcd700be9e3d0289c7a6b7404a6f69df5" />
+  <project name="ArmCpu" path="external/drivers/ArmCpu" remote="unixnu" revision="13a27d44b1693cfe9073af6ab6264f8a307eccf7" />
+  <project name="ArmDTPlatform" path="external/drivers/ArmDTPlatform" remote="unixnu" revision="8491e9868afb0571385a875a9c1a4cb3f0dadd18" />
+  <project name="DarwinBoot" path="external/drivers/DarwinBoot" remote="unixnu" revision="28bf7aead2e1aa5db8433c58db5d3c9bad8bc71d" />
+  <project name="GopFramebuffer" path="external/drivers/GopFramebuffer" remote="unixnu" revision="9c23b508716d5aef18e2cbc319fcb7c8c1e00444" />
+  <project name="NativeMetal" path="external/drivers/NativeMetal" remote="unixnu" revision="f9a06cd3717fbd02f7771cde95ddc029b1f439ac" />
+  <project name="RamBlock" path="external/drivers/RamBlock" remote="unixnu" revision="847e7207056bd9d2b93543b43cc272fdf6ebf57d" />
+  <project name="SoftwareAES" path="external/drivers/SoftwareAES" remote="unixnu" revision="f0a748968973a1eb865d431e358cf1be902dbb11" />
+  <project name="VirtioMmioBlock" path="external/drivers/VirtioMmioBlock" remote="unixnu" revision="4e1013eb8c45077b57f8d38d61b389fe899ea1c3" />
+  <project name="Ath12kWifi" path="external/drivers/Ath12kWifi" remote="unixnu" revision="f6bf561f92cc42761bdd417fce1d53fe1db9477c" />
+  <project name="QcaBluetooth" path="external/drivers/QcaBluetooth" remote="unixnu" revision="2e10ce0cb3282d24ba511dc3ac11b9d108ec2073" />
+  <project name="QcomBaseband" path="external/drivers/QcomBaseband" remote="unixnu" revision="22109ca67af785d751fa671517085ed6903aa885" />
+  <project name="QcomIris" path="external/drivers/QcomIris" remote="unixnu" revision="3944d594347d39c4723e6fb41ac37018483e13e5" />
+  <project name="AdrenoFirmware" path="external/kits/AdrenoFirmware" remote="unixnu" revision="20ad3d7aca14bd46aecab6335c780f5413fa054b" />
+  <project name="AdrenoPM4" path="external/kits/AdrenoPM4" remote="unixnu" revision="282606b528b2595bc4274ea7490b62b323f35a5f" />
+  <project name="ArmSmmu4K" path="external/kits/ArmSmmu4K" remote="unixnu" revision="caa70b01196ddc4c19f464076478aece48e1e389" />
+  <project name="VerifiedRoot" path="external/kits/VerifiedRoot" remote="unixnu" revision="974f043d0c71ba2e60331483a41c6c6d35274ee3" />
+  <project name="XnuPrelink" path="external/kits/XnuPrelink" remote="unixnu" revision="0ac4483f0ae82dda136c6fb831e43ddeb7924c30" />
+  <project name="mu_basecore" path="external/edk2" remote="microsoft" revision="64f478939955e45faa632c160ae2a75a5ff7ef7f" clone-depth="1" />
+  <project name="brotli" path="external/edk2-deps/brotli" remote="google" revision="e230f474b87134e8c6c85b630084c612057f253e" />
+  <project name="pylibfdt" path="external/edk2-deps/libfdt" remote="devicetree-org" revision="cfff805481bdea27f900c32698171286542b8d3c" />
+  <project name="public-mipi-sys-t" path="external/edk2-deps/mipisyst" remote="mipi-alliance" revision="370b5944c046bab043dd8b133727b2135af7747a" />
+  <project name="libspdm" path="external/edk2-deps/libspdm" remote="dmtf" revision="f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d" />
+  <project name="uefi-pong" path="external/uefi-pong" remote="chengdong" revision="0956dea0a31cd4e20a161aef40ad0f1738c76b77" upstream="fix/pong-initrd-modem-reservations" />
+  <project name="Device-Binaries" path="external/uefi-deps/Device-Binaries" remote="project-silicium" revision="8a0af9f69b01d126f016753f8909bf2d5b4ed3b0" clone-depth="1" />
+  <project name="mu_plus" path="external/uefi-deps/mu_plus" remote="microsoft" revision="b8d46c71610318e36a661819e1e3c0b8bdda413a" upstream="refs/tags/v2026080000.0.0" clone-depth="1" />
+  <project name="mu_oem_sample" path="external/uefi-deps/mu_oem_sample" remote="microsoft" revision="b70b4b7bb02c43bf9db2172dfb3ed0457e2361d6" upstream="refs/tags/v2026080000.0.0" clone-depth="1" />
+  <project name="Silicium-ACPI" path="external/uefi-deps/Silicium-ACPI" remote="project-silicium" revision="f50bc115dccdea12e44efb550fd783d1daafc739" />
+  <project name="openssl" path="external/uefi-deps/openssl" remote="openssl" revision="67b5686b4419b4cb8caa502711c41815f5279751" upstream="refs/tags/openssl-3.5.5" clone-depth="1" />
+  <project name="UniXNU-sheng" path="external/refer/UniXNU-sheng" remote="unixnu" revision="4cc1f37b9bced1ab70f0079b0ad212f45c7523c2" upstream="main" />
+  <project name="xnu" path="external/refer/xnu" remote="apple-oss" revision="ac9718fb1af618d5ce8678d0dc6e8a58f252216f" upstream="refs/tags/xnu-12377.121.6" clone-depth="1" />
+  <project name="AvailabilityVersions" path="external/refer/AvailabilityVersions" remote="apple-oss" revision="149b1777f3e8c2133042d8e188f72e3adf6a7110" upstream="refs/tags/AvailabilityVersions-157.2" clone-depth="1" />
+  <project name="libplatform" path="external/refer/libplatform" remote="apple-oss" revision="b7ed7cf5cf7dd12b98672435db2225a860f199d8" upstream="refs/tags/libplatform-375.120.2" clone-depth="1" />
+  <project name="libdispatch" path="external/refer/libdispatch" remote="apple-oss" revision="701f4d1a24ae9c6863901bbbb22624b7d1b87321" upstream="refs/tags/libdispatch-1542.100.32" clone-depth="1" />
+  <project name="libpthread" path="external/refer/libpthread" remote="apple-oss" revision="1f4f5265b319111142f1bf3a27d4484ef5a98314" upstream="refs/tags/libpthread-539.100.4" clone-depth="1" />
+  <project name="IOStorageFamily" path="external/refer/IOStorageFamily" remote="apple-oss" revision="7edb88fbae296fb7c8ce2f64e115e116e566d51c" upstream="refs/tags/IOStorageFamily-337.100.1" clone-depth="1" />
+  <project name="IOHIDFamily" path="external/refer/IOHIDFamily" remote="apple-oss" revision="e31e90a24c27ad6cbe981650d12a1a4124065b03" upstream="refs/tags/IOHIDFamily-2238.120.5" clone-depth="1" />
+  <project name="corecrypto-2023" path="external/refer/corecrypto-2023" remote="onlya" revision="11fba65b12d8830630e248dfa8344caf8b065f26" upstream="main" clone-depth="1" />
+</manifest>
