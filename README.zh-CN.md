@@ -19,8 +19,7 @@ SoC 公共仓库：[`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475
 
 | 仓库 | PR | 固定 SHA | 说明 |
 | --- | --- | --- | --- |
-| `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1)（Draft） | `c6a95b60daeae0e7d4bbb61dec30ccf41b241feb` | 允许 `grub` `boot_menu_theme`（schema、CLI、`legacy_package.py`） |
-| `UniXNU/UniXNU` | [#460](https://github.com/UniXNU/UniXNU/pull/460) | `7fd05e5676005ab1cd72c398d67b8b0ffd1c1f4e` | GRUB 菜单主题、`auto_serial`、多段 DRAM、`boot_files`、修复 `arm64e` LSE series 路径 |
+| `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) | `0757820a5583fc919f88e50adfe737774d335d05` | 允许 `grub` `boot_menu_theme` 并在 `build` 内置 GRUB/arm64e/ADT/NativeMetal 一次性补丁（无需依赖 `UniXNU` PR/fork） |
 | `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) | `65d35d8c56db2b0add665b8443284c1bd62c4a87` | 平铺 `EthernetCellular` 挂载、`XNU_PONG_CELLULAR=0`、`PONG_SLPI_DIR`、`PONG_IRIS_DEPS`、`lp-sip0 = 2`、NPU 更新 |
 | `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd 上限与 modem/RMTFS 内存预留 |
 | `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1)（可选） | 默认 `829e086c` | 通用 Linux 交叉构建补丁；默认 `829e086c` 已可构建 Pong |

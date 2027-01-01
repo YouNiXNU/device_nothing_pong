@@ -19,8 +19,7 @@ Until the following pull requests merge, use `manifests/pong-standalone.xml` (ad
 
 | Repo | PR | Pinned SHA | Purpose |
 | --- | --- | --- | --- |
-| `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) (Draft) | `c6a95b60daeae0e7d4bbb61dec30ccf41b241feb` | Accept `grub` `boot_menu_theme` in schema, CLI, and `legacy_package.py` |
-| `UniXNU/UniXNU` | [#460](https://github.com/UniXNU/UniXNU/pull/460) | `7fd05e5676005ab1cd72c398d67b8b0ffd1c1f4e` | GRUB boot menu theme, `auto_serial`, disjoint DRAM, `boot_files`, `arm64e` LSE series path fix |
+| `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) | `0757820a5583fc919f88e50adfe737774d335d05` | Accept `grub` `boot_menu_theme` and bundle disposable `unixnu` GRUB/arm64e/ADT/NativeMetal overlay patches (no `UniXNU` PR/fork needed) |
 | `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) | `65d35d8c56db2b0add665b8443284c1bd62c4a87` | Flat `EthernetCellular` mount, `XNU_PONG_CELLULAR=0`, `PONG_SLPI_DIR`, `PONG_IRIS_DEPS`, `lp-sip0 = 2`, NPU updates |
 | `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd cap and modem/RMTFS reservations |
 | `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1) (optional) | `829e086c` default | Generic Linux cross-build patches; default `829e086c` already builds Pong |
