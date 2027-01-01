@@ -33,18 +33,18 @@
       revision="main" />
 
   <!-- Companion Pong board drivers/scripts repo (supplies drivers/, scripts/, package/).
-       Pinned to open PR Chengdong-Yu/UniXNU-pong#6 (feat/younixnu-pong-build). -->
+       Pinned to Chengdong-Yu/UniXNU-pong main after PR #6 and PR #7 merged. -->
   <project
       name="UniXNU-pong"
       path="external/unixnu-pong"
       remote="chengdong"
-      revision="65d35d8c56db2b0add665b8443284c1bd62c4a87"
-      upstream="feat/younixnu-pong-build" />
+      revision="ee0038f967c3ac83ebe11e7ee1d5511938a2f635"
+      upstream="main" />
 
   <!-- YouNiXNU/ethernet-celluar-common (AGPL-3.0-only, standalone non-nested mount) -->
   <project
       name="ethernet-celluar-common"
-      path="external/drivers/EthernetCellular"
+      path="external/drivers/ethernet-celluar-common"
       remote="younixnu"
       revision="c0504524e13c92a4ffd79130d51066f2d2a78054"
       upstream="main" />

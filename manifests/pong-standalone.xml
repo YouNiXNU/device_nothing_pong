@@ -4,8 +4,8 @@
 <manifest>
   <!-- Complete standalone manifest for Nothing Phone (2) (pong, SM8475) macos27.
        Unlike local_manifests/pong-kernel.xml (additive overlay on default.xml),
-       this manifest pins open PR revisions for build#1, UniXNU-pong#6,
-       and uefi-pong#7 so a fresh workspace can sync solely from GitHub.
+       this manifest pins open PR revisions for build#1 and uefi-pong#7
+       (UniXNU-pong#6/#7 are now merged on main) so a fresh workspace can sync solely from GitHub.
        Once those PRs merge into default.xml / upstream main, prefer default.xml + pong-kernel.xml. -->
 
   <remote name="younixnu" fetch="https://github.com/YouNiXNU" />
@@ -45,8 +45,8 @@
 
   <project name="device_nothing_pong" path="device/nothing/pong" remote="younixnu" revision="main" />
   <project name="sm8475_common" path="hardware/qcom/sm8475" remote="younixnu" revision="main" />
-  <project name="UniXNU-pong" path="external/unixnu-pong" remote="chengdong" revision="65d35d8c56db2b0add665b8443284c1bd62c4a87" upstream="feat/younixnu-pong-build" />
-  <project name="ethernet-celluar-common" path="external/drivers/EthernetCellular" remote="younixnu" revision="c0504524e13c92a4ffd79130d51066f2d2a78054" upstream="main" />
+  <project name="UniXNU-pong" path="external/unixnu-pong" remote="chengdong" revision="ee0038f967c3ac83ebe11e7ee1d5511938a2f635" upstream="main" />
+  <project name="ethernet-celluar-common" path="external/drivers/ethernet-celluar-common" remote="younixnu" revision="c0504524e13c92a4ffd79130d51066f2d2a78054" upstream="main" />
   <project name="AppleKeyStoreState" path="external/drivers/AppleKeyStoreState" remote="unixnu" revision="25b0619fcd700be9e3d0289c7a6b7404a6f69df5" />
   <project name="ArmCpu" path="external/drivers/ArmCpu" remote="unixnu" revision="13a27d44b1693cfe9073af6ab6264f8a307eccf7" />
   <project name="ArmDTPlatform" path="external/drivers/ArmDTPlatform" remote="unixnu" revision="8491e9868afb0571385a875a9c1a4cb3f0dadd18" />
