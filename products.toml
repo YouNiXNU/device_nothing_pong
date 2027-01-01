@@ -163,6 +163,7 @@ link_command = ["bash", "scripts/build-xnu-4k-baseline.sh"]
 raw_kernel_output = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf"
 prelink_enabled = true
 cow_dir_entries = [
+    "external/drivers/ArmCpu",
     "external/drivers/Ath12kWifi",
     "external/drivers/QcaBluetooth",
     "external/drivers/QcomIris",
@@ -183,7 +184,9 @@ drivers = ["external/drivers", "external/unixnu-pong/drivers"]
 "patches" = "external/unixnu/patches"
 "profiles" = "external/unixnu/profiles"
 "kits/pong" = "external/unixnu-pong/package"
-"drivers/ArmCpu" = "external/unixnu-pong/compat-drivers/ArmCpu"
+
+[product.releases.macos27.legacy_adapter.driver_patches]
+"drivers/ArmCpu" = ["patches/drivers/ArmCpu/0001-pong-armcpu-policy-and-spi-guard.patch"]
 
 [product.releases.macos27.legacy_adapter.bootstrap_env]
 XNU_BOOT_PROGRESS = "0"
@@ -234,6 +237,88 @@ XNU_OWNER_CACHE_VOLUME_UUID = "6678E466-2F88-4C56-9408-DC7361BAA0BA"
 XNU_OWNER_APP_VOLUME_UUID = "F2AEA010-C8EB-4AF8-92A9-4B90781CD668"
 UNIXNU_ALLOW_MISSING_FIRMWARE = "1"
 UNIXNU_GENERATED_DIR = "{tree}/build/generated"
+
+[product.releases.macos27.package]
+tool_entry = "build/bin/uni-legacy-package"
+legacy_root = "external/unixnu"
+device_dir_rel = "external/unixnu-pong"
+os_arg = "macos-27"
+os_profile_rel = "profiles/os/macos-27.3-26C5035r/profile.toml"
+gpu_backend = "native"
+volume_uuid_var = "XNU_OWNER_DATA_VOLUME_UUID"
+uefi_repo = "external/uefi-pong"
+edk2_repo = "external/edk2"
+nativemetal_repo = "external/drivers/NativeMetal"
+cow_dirs = [
+    "external/drivers/ArmCpu",
+    "external/drivers/Ath12kWifi",
+    "external/drivers/QcaBluetooth",
+    "external/drivers/QcomIris",
+    "external/drivers/EthernetCellular",
+    "external/drivers/NativeMetal",
+]
+volume = "PONGESP"
+size_mib = 256
+ramdisk_max_bytes = 117440512
+ramdisk_compression = "uefi-chunks"
+embed_ramdisk_in_kernel = true
+header_version = 4
+boot_menu_theme = "oc-like"
+uefi_dsc = "Platforms/Nothing/pongPkg/pong.dsc"
+uefi_config = "pong"
+uefi_fd_template = "Build/pongPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+uefi_target = "DEBUG"
+firmware_patches = [
+    "Resources/MuPatches/Auth-Service.patch",
+    "Resources/MuPatches/Boot-Manager.patch",
+    "Resources/MuPatches/Timer.patch",
+    "Resources/MuPatches/Usb-Bus.patch",
+]
+firmware_packages = [
+    "{uefi}",
+    "{tree}/package",
+    "{tree}/drivers/DarwinBoot",
+    "{edk2}",
+    "{uefi}/Platforms/Nothing",
+    "{uefi}/Common/Mu",
+    "{uefi}/Common/Mu_OEM_Sample",
+    "{uefi}/Silicon/Qualcomm",
+    "{uefi}/Silicon/Silicium",
+    "{uefi}/Silicium-ACPI",
+    "{uefi}/Silicium-ACPI/Platforms/Nothing",
+    "{uefi}/Silicium-ACPI/Silicon/Qualcomm",
+]
+
+[product.releases.macos27.package.uefi_submodules]
+"Common/Mu" = "external/uefi-deps/mu_plus"
+"Common/Mu_OEM_Sample" = "external/uefi-deps/mu_oem_sample"
+"Silicium-ACPI" = "external/uefi-deps/Silicium-ACPI"
+"Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl" = "external/uefi-deps/openssl"
+
+[product.releases.macos27.package.edk2_submodules]
+"BaseTools/Source/C/BrotliCompress/brotli" = "external/edk2-deps/brotli"
+"MdeModulePkg/Library/BrotliCustomDecompressLib/brotli" = "external/edk2-deps/brotli"
+"MdePkg/Library/BaseFdtLib/libfdt" = "external/edk2-deps/libfdt"
+"MdePkg/Library/MipiSysTLib/mipisyst" = "external/edk2-deps/mipisyst"
+"SecurityPkg/DeviceSecurity/SpdmLib/libspdm" = "external/edk2-deps/libspdm"
+
+[product.releases.macos27.package.device_symlink_dir_contents]
+drivers = ["external/drivers", "external/unixnu-pong/drivers"]
+
+[product.releases.macos27.package.symlink_maps]
+"components.toml" = "external/unixnu/components.toml"
+"package" = "external/unixnu/package"
+"patches" = "external/unixnu/patches"
+"profiles" = "external/unixnu/profiles"
+"kits/pong" = "external/unixnu-pong/package"
+
+[product.releases.macos27.package.uefi_defines]
+DEVICE_MODEL = "0"
+ENABLE_SECUREBOOT = "0"
+MEMORY_PROTECTION = "TRUE"
+SHIP_MODE = "FALSE"
+BUILDID_STRING = "UniXNU-Pong"
+PONG_INITRD_DISK_ENABLED = "1"
 
 [product.releases.macos27.vars]
 LEGACY_OS_PROFILE = "macos-27.3-26C5035r"

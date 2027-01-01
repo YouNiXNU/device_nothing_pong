@@ -3,31 +3,44 @@
 <!-- Copyright (C) 2026 The YouNiXNU Project -->
 <manifest>
   <!-- Standalone local manifest for Nothing Phone (2) (pong, SM8475) macos27
-       kernel + prelink builds (replaces pong.xml).
-       Additive only: NEVER overrides projects declared in default.xml. -->
+       kernel, prelink, and packaging builds (replaces pong.xml).
+       Additive only: NEVER overrides or removes projects declared in default.xml.
+       All external submodules and refer/ feeds are mounted at flat non-nested paths
+       under external/ so managed repositories stay spotless (`git status` clean). -->
+
   <remote name="chengdong" fetch="https://github.com/Chengdong-Yu" />
   <remote name="unixnu" fetch="https://github.com/UniXNU" />
   <remote name="apple-oss" fetch="https://github.com/apple-oss-distributions" />
   <remote name="onlya" fetch="https://github.com/ONLYA" />
+  <remote name="microsoft" fetch="https://github.com/microsoft" />
+  <remote name="google" fetch="https://github.com/google" />
+  <remote name="devicetree-org" fetch="https://github.com/devicetree-org" />
+  <remote name="mipi-alliance" fetch="https://github.com/MIPI-Alliance" />
+  <remote name="dmtf" fetch="https://github.com/DMTF" />
+  <remote name="project-silicium" fetch="https://github.com/Project-Silicium" />
+  <remote name="openssl" fetch="https://github.com/openssl" />
 
+  <!-- Device and SoC repositories (resolved from sibling remote="younixnu") -->
   <project
       name="device_nothing_pong"
       path="device/nothing/pong"
-      remote="chengdong"
+      remote="younixnu"
       revision="main" />
 
   <project
-      name="hardware_qcom_sm8475"
+      name="sm8475_common"
       path="hardware/qcom/sm8475"
-      remote="chengdong"
+      remote="younixnu"
       revision="main" />
 
-  <!-- Companion Pong board drivers/scripts repo (supplies drivers/, scripts/, package/) -->
+  <!-- Companion Pong board drivers/scripts repo (supplies drivers/, scripts/, package/).
+       Pinned to current GitHub origin/main (c71373df); see README for unpushed local commits. -->
   <project
       name="UniXNU-pong"
       path="external/unixnu-pong"
       remote="chengdong"
-      revision="main" />
+      revision="c71373dfefdae385ba695632e727197f48491b50"
+      upstream="main" />
 
   <!-- EthernetCellular (AGPL-3.0-only, standalone non-nested mount) -->
   <project
@@ -37,7 +50,7 @@
       revision="a7533741a847d7a18b1546452c82338a0d5e67d6"
       upstream="main" />
 
-  <!-- Shared UniXNU (ae0b6c4f) driver submodules -->
+  <!-- Required UniXNU driver repositories (flat non-nested mounts) -->
   <project
       name="AppleKeyStoreState"
       path="external/drivers/AppleKeyStoreState"
@@ -47,42 +60,58 @@
       name="ArmCpu"
       path="external/drivers/ArmCpu"
       remote="unixnu"
-      revision="main" />
+      revision="13a27d44b1693cfe9073af6ab6264f8a307eccf7" />
   <project
       name="ArmDTPlatform"
       path="external/drivers/ArmDTPlatform"
       remote="unixnu"
-      revision="main" />
+      revision="8491e9868afb0571385a875a9c1a4cb3f0dadd18" />
   <project
       name="DarwinBoot"
       path="external/drivers/DarwinBoot"
       remote="unixnu"
-      revision="main" />
+      revision="28bf7aead2e1aa5db8433c58db5d3c9bad8bc71d" />
   <project
       name="GopFramebuffer"
       path="external/drivers/GopFramebuffer"
       remote="unixnu"
-      revision="9c23b50" />
+      revision="9c23b508716d5aef18e2cbc319fcb7c8c1e00444" />
+  <!-- Upstream NativeMetal pin matching sheng-kernel.xml; Pong A730 local fork (pong/a730-r35) is not yet pushed. -->
+  <project
+      name="NativeMetal"
+      path="external/drivers/NativeMetal"
+      remote="unixnu"
+      revision="f9a06cd3717fbd02f7771cde95ddc029b1f439ac" />
   <project
       name="RamBlock"
       path="external/drivers/RamBlock"
       remote="unixnu"
-      revision="main" />
+      revision="847e7207056bd9d2b93543b43cc272fdf6ebf57d" />
   <project
       name="SoftwareAES"
       path="external/drivers/SoftwareAES"
       remote="unixnu"
-      revision="da07dd5c7d62bbe960f5bd4fe7789574d3a49d8c" />
+      revision="f0a748968973a1eb865d431e358cf1be902dbb11" />
+  <project
+      name="VirtioMmioBlock"
+      path="external/drivers/VirtioMmioBlock"
+      remote="unixnu"
+      revision="4e1013eb8c45077b57f8d38d61b389fe899ea1c3" />
   <project
       name="Ath12kWifi"
       path="external/drivers/Ath12kWifi"
       remote="unixnu"
-      revision="247804bdb864f8ac7c7f3f105ed00954ebaae171" />
+      revision="f6bf561f92cc42761bdd417fce1d53fe1db9477c" />
   <project
       name="QcaBluetooth"
       path="external/drivers/QcaBluetooth"
       remote="unixnu"
       revision="2e10ce0cb3282d24ba511dc3ac11b9d108ec2073" />
+  <project
+      name="QcomBaseband"
+      path="external/drivers/QcomBaseband"
+      remote="unixnu"
+      revision="22109ca67af785d751fa671517085ed6903aa885" />
   <project
       name="QcomIris"
       path="external/drivers/QcomIris"
@@ -115,6 +144,75 @@
       path="external/kits/XnuPrelink"
       remote="unixnu"
       revision="0ac4483f0ae82dda136c6fb831e43ddeb7924c30" />
+
+  <!-- EDK II (Mu_Basecore) and required submodules (flat non-nested paths) -->
+  <project
+      name="mu_basecore"
+      path="external/edk2"
+      remote="microsoft"
+      revision="64f478939955e45faa632c160ae2a75a5ff7ef7f"
+      clone-depth="1" />
+  <project
+      name="brotli"
+      path="external/edk2-deps/brotli"
+      remote="google"
+      revision="e230f474b87134e8c6c85b630084c612057f253e" />
+  <project
+      name="pylibfdt"
+      path="external/edk2-deps/libfdt"
+      remote="devicetree-org"
+      revision="cfff805481bdea27f900c32698171286542b8d3c" />
+  <project
+      name="public-mipi-sys-t"
+      path="external/edk2-deps/mipisyst"
+      remote="mipi-alliance"
+      revision="370b5944c046bab043dd8b133727b2135af7747a" />
+  <project
+      name="libspdm"
+      path="external/edk2-deps/libspdm"
+      remote="dmtf"
+      revision="f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d" />
+
+  <!-- Device UEFI firmware (uefi-pong) and required submodules (flat non-nested paths) -->
+  <project
+      name="uefi-pong"
+      path="external/uefi-pong"
+      remote="chengdong"
+      revision="e89cab12897cb859a7882a63f1d9984c6072cef4" />
+  <project
+      name="mu_plus"
+      path="external/uefi-deps/mu_plus"
+      remote="microsoft"
+      revision="b8d46c71610318e36a661819e1e3c0b8bdda413a"
+      upstream="refs/tags/v2026080000.0.0"
+      clone-depth="1" />
+  <project
+      name="mu_oem_sample"
+      path="external/uefi-deps/mu_oem_sample"
+      remote="microsoft"
+      revision="b70b4b7bb02c43bf9db2172dfb3ed0457e2361d6"
+      upstream="refs/tags/v2026080000.0.0"
+      clone-depth="1" />
+  <project
+      name="Silicium-ACPI"
+      path="external/uefi-deps/Silicium-ACPI"
+      remote="project-silicium"
+      revision="f50bc115dccdea12e44efb550fd783d1daafc739" />
+  <project
+      name="openssl"
+      path="external/uefi-deps/openssl"
+      remote="openssl"
+      revision="67b5686b4419b4cb8caa502711c41815f5279751"
+      upstream="refs/tags/openssl-3.5.5"
+      clone-depth="1" />
+
+  <!-- Reference shared headers/fixtures from UniXNU-sheng -->
+  <project
+      name="UniXNU-sheng"
+      path="external/refer/UniXNU-sheng"
+      remote="unixnu"
+      revision="4cc1f37b9bced1ab70f0079b0ad212f45c7523c2"
+      upstream="main" />
 
   <!-- Required Apple OSS & crypto refer/ feeds (8) -->
   <project
@@ -173,14 +271,4 @@
       revision="11fba65b12d8830630e248dfa8344caf8b065f26"
       upstream="main"
       clone-depth="1" />
-  <project
-      name="QcomBaseband"
-      path="external/drivers/QcomBaseband"
-      revision="22109ca67af785d751fa671517085ed6903aa885"
-      remote="unixnu" />
-  <project
-      name="VirtioMmioBlock"
-      path="external/drivers/VirtioMmioBlock"
-      revision="4e1013eb8c45077b57f8d38d61b389fe899ea1c3"
-      remote="unixnu" />
 </manifest>
