@@ -20,7 +20,7 @@ Until the following pull requests merge, use `manifests/pong-standalone.xml` (ad
 | Repo | PR | Pinned SHA | Purpose |
 | --- | --- | --- | --- |
 | `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) | `0757820a5583fc919f88e50adfe737774d335d05` | Accept `grub` `boot_menu_theme` and bundle disposable `unixnu` GRUB/arm64e/ADT/NativeMetal overlay patches (no `UniXNU` PR/fork needed) |
-| `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) | `65d35d8c56db2b0add665b8443284c1bd62c4a87` | Flat `EthernetCellular` mount, `XNU_PONG_CELLULAR=0`, `PONG_SLPI_DIR`, `PONG_IRIS_DEPS`, `lp-sip0 = 2`, NPU updates |
+| `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) / [#7](https://github.com/Chengdong-Yu/UniXNU-pong/pull/7) (merged) | `ee0038f967c3ac83ebe11e7ee1d5511938a2f635` | Flat `ethernet-celluar-common` mount, `XNU_PONG_CELLULAR=0`, `PONG_SLPI_DIR`, `PONG_IRIS_DEPS`, `lp-sip0 = 2`, NPU updates |
 | `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd cap and modem/RMTFS reservations |
 | `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1) (optional) | `829e086c` default | Generic Linux cross-build patches; default `829e086c` already builds Pong |
 
@@ -33,7 +33,7 @@ Until the following pull requests merge, use `manifests/pong-standalone.xml` (ad
 | `products.toml` | `uni_pong` product definition (`macos27`, `config_fragments`, `driver_patches`, `uefi_submodules`, `package`) |
 | `configs/pong_macos_defconfig` | Kernel defconfig (link archive lists split into `configs/archives*.config`) |
 | `configs/archives.config` / `archives_no_cellular.config` | Full (18 archives) vs `no_cellular` (17 archives) `CONFIG_XNU_EXTRA_LD_ARCHIVES` |
-| `variants/no_cellular.toml` | Disables `EthernetCellular` archive and `pong_modem=1` metadata (note: `legacy_package.py` does not rewrite `board.toml` `kernel_args` for variant removals) |
+| `variants/no_cellular.toml` | Disables `ethernet-celluar-common` archive and `pong_modem=1` metadata (note: `legacy_package.py` does not rewrite `board.toml` `kernel_args` for variant removals) |
 | `dts/pong.dts` | Board DTS including `sm8475.dtsi` |
 | `adt/macos27.toml` | ADT and payload config (`lp-sip0 = 2`) |
 | `patches/xnu-12377/` | 56 device-specific XNU patches and `series.toml` |
@@ -100,4 +100,4 @@ m -j16 kernel
 
 ## License
 
-BSD-2-Clause-Patent. See [LICENSE](LICENSE). Imported files and patches under `patches/` keep their original licenses and authorship notices. Cellular Ethernet (`YouNiXNU/ethernet-celluar-common`, mounted at `external/drivers/EthernetCellular`) is licensed separately under AGPL-3.0-only.
+BSD-2-Clause-Patent (aligned with `YouNiXNU/device_xiaomi_sheng`). See [LICENSE](LICENSE). Imported files and patches under `patches/` keep their original licenses and authorship notices. Cellular Ethernet (`YouNiXNU/ethernet-celluar-common`, mounted at `external/drivers/ethernet-celluar-common`) is licensed separately under AGPL-3.0-only.

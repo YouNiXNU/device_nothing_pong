@@ -20,7 +20,7 @@ SoC 公共仓库：[`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475
 | 仓库 | PR | 固定 SHA | 说明 |
 | --- | --- | --- | --- |
 | `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) | `0757820a5583fc919f88e50adfe737774d335d05` | 允许 `grub` `boot_menu_theme` 并在 `build` 内置 GRUB/arm64e/ADT/NativeMetal 一次性补丁（无需依赖 `UniXNU` PR/fork） |
-| `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) | `65d35d8c56db2b0add665b8443284c1bd62c4a87` | 平铺 `EthernetCellular` 挂载、`XNU_PONG_CELLULAR=0`、`PONG_SLPI_DIR`、`PONG_IRIS_DEPS`、`lp-sip0 = 2`、NPU 更新 |
+| `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) / [#7](https://github.com/Chengdong-Yu/UniXNU-pong/pull/7)（已合入） | `ee0038f967c3ac83ebe11e7ee1d5511938a2f635` | 平铺 `ethernet-celluar-common` 挂载、`XNU_PONG_CELLULAR=0`、`PONG_SLPI_DIR`、`PONG_IRIS_DEPS`、`lp-sip0 = 2`、NPU 更新 |
 | `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd 上限与 modem/RMTFS 内存预留 |
 | `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1)（可选） | 默认 `829e086c` | 通用 Linux 交叉构建补丁；默认 `829e086c` 已可构建 Pong |
 
@@ -33,7 +33,7 @@ SoC 公共仓库：[`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475
 | `products.toml` | `uni_pong` 产品定义（`macos27`、`config_fragments`、`driver_patches`、`uefi_submodules`、`package`） |
 | `configs/pong_macos_defconfig` | 内核 defconfig（链接归档清单拆至 `configs/archives*.config`） |
 | `configs/archives.config` / `archives_no_cellular.config` | 完整（18 归档）与 `no_cellular`（17 归档）`CONFIG_XNU_EXTRA_LD_ARCHIVES` |
-| `variants/no_cellular.toml` | 移除 `EthernetCellular` 归档与 `pong_modem=1` 元数据（注：`legacy_package.py` 暂不自动从 `board.toml` `kernel_args` 移除变体 boot arg） |
+| `variants/no_cellular.toml` | 移除 `ethernet-celluar-common` 归档与 `pong_modem=1` 元数据（注：`legacy_package.py` 暂不自动从 `board.toml` `kernel_args` 移除变体 boot arg） |
 | `dts/pong.dts` | 机型 DTS（引用 `sm8475.dtsi`） |
 | `adt/macos27.toml` | ADT 与 payload 配置（`lp-sip0 = 2`） |
 | `patches/xnu-12377/` | 56 个机型专属 XNU 补丁与 `series.toml` |
@@ -100,4 +100,4 @@ m -j16 kernel
 
 ## 许可证
 
-BSD-2-Clause-Patent，详见 [LICENSE](LICENSE)。`patches/` 下导入的补丁保留原始许可证与作者声明；蜂窝以太网模块（`YouNiXNU/ethernet-celluar-common`，挂载于 `external/drivers/EthernetCellular`）独立采用 AGPL-3.0-only。
+BSD-2-Clause-Patent（与 `YouNiXNU/device_xiaomi_sheng` 对齐），详见 [LICENSE](LICENSE)。`patches/` 下导入的补丁保留原始许可证与作者声明；蜂窝以太网模块（`YouNiXNU/ethernet-celluar-common`，挂载于 `external/drivers/ethernet-celluar-common`）独立采用 AGPL-3.0-only。
