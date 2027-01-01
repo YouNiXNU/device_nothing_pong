@@ -21,7 +21,7 @@ SoC 公共仓库：[`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475
 | --- | --- | --- | --- |
 | `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) | `0757820a5583fc919f88e50adfe737774d335d05` | 允许 `grub` `boot_menu_theme` 并在 `build` 内置 GRUB/arm64e/ADT/NativeMetal 一次性补丁（无需依赖 `UniXNU` PR/fork） |
 | `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) / [#7](https://github.com/Chengdong-Yu/UniXNU-pong/pull/7)（已合入） | `ee0038f967c3ac83ebe11e7ee1d5511938a2f635` | 平铺 `ethernet-celluar-common` 挂载、`XNU_PONG_CELLULAR=0`、`PONG_SLPI_DIR`、`PONG_IRIS_DEPS`、`lp-sip0 = 2`、NPU 更新 |
-| `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd 上限与 modem/RMTFS 内存预留 |
+| `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7)（已合入） | `af5f6927f756cca180b9cbe73c4785d1ffc374e5` | 256 MiB initrd 上限、modem/RMTFS 内存预留与 Menu.c 按键去抖/清空 |
 | `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1)（可选） | 默认 `829e086c` | 通用 Linux 交叉构建补丁；默认 `829e086c` 已可构建 Pong |
 
 ## 目录结构
@@ -39,6 +39,7 @@ SoC 公共仓库：[`YouNiXNU/sm8475_common`](https://github.com/YouNiXNU/sm8475
 | `patches/xnu-12377/` | 56 个机型专属 XNU 补丁与 `series.toml` |
 | `patches/drivers/ArmCpu/` | 声明式 CoW 补丁（`PongCpuPolicy.h`、64 个 SPI 槽位、IRQ 风暴防护） |
 | `patches/drivers/DarwinBoot/` | 声明式 CoW 补丁（`PongUsbOwnership.h`、启动交接与 DMA） |
+| `drivers/PongPower/` | Pong 板级电源与平台资源驱动（覆盖 `external/unixnu-pong/drivers/PongPower`，包含 `pong_rpmh_lock()`/`unlock()`） |
 | `local_manifests/` | 面向 `default.xml` 的增量清单（`pong.xml`、`pong-kernel.xml`） |
 | `manifests/pong-standalone.xml` | 固定全部未合入 PR SHA 的完整独立清单，用于干净目录纯 GitHub 拉取 |
 

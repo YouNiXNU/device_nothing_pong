@@ -172,13 +172,13 @@
       remote="dmtf"
       revision="f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d" />
 
-  <!-- Device UEFI firmware (uefi-pong PR #7) and required submodules (flat non-nested paths) -->
+  <!-- Device UEFI firmware (uefi-pong main after PR #7 and Menu.c key-drain fix) and required submodules (flat non-nested paths) -->
   <project
       name="uefi-pong"
       path="external/uefi-pong"
       remote="chengdong"
-      revision="0956dea0a31cd4e20a161aef40ad0f1738c76b77"
-      upstream="fix/pong-initrd-modem-reservations" />
+      revision="af5f6927f756cca180b9cbe73c4785d1ffc374e5"
+      upstream="main" />
   <project
       name="Device-Binaries"
       path="external/uefi-deps/Device-Binaries"

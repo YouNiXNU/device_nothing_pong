@@ -4,8 +4,8 @@
 <manifest>
   <!-- Complete standalone manifest for Nothing Phone (2) (pong, SM8475) macos27.
        Unlike local_manifests/pong-kernel.xml (additive overlay on default.xml),
-       this manifest pins open PR revisions for build#1 and uefi-pong#7
-       (UniXNU-pong#6/#7 are now merged on main) so a fresh workspace can sync solely from GitHub.
+       this manifest pins open PR revisions for build#1
+       (UniXNU-pong#6/#7 and uefi-pong#7 are now merged on main) so a fresh workspace can sync solely from GitHub.
        Once those PRs merge into default.xml / upstream main, prefer default.xml + pong-kernel.xml. -->
 
   <remote name="younixnu" fetch="https://github.com/YouNiXNU" />
@@ -70,7 +70,7 @@
   <project name="pylibfdt" path="external/edk2-deps/libfdt" remote="devicetree-org" revision="cfff805481bdea27f900c32698171286542b8d3c" />
   <project name="public-mipi-sys-t" path="external/edk2-deps/mipisyst" remote="mipi-alliance" revision="370b5944c046bab043dd8b133727b2135af7747a" />
   <project name="libspdm" path="external/edk2-deps/libspdm" remote="dmtf" revision="f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d" />
-  <project name="uefi-pong" path="external/uefi-pong" remote="chengdong" revision="0956dea0a31cd4e20a161aef40ad0f1738c76b77" upstream="fix/pong-initrd-modem-reservations" />
+  <project name="uefi-pong" path="external/uefi-pong" remote="chengdong" revision="af5f6927f756cca180b9cbe73c4785d1ffc374e5" upstream="main" />
   <project name="Device-Binaries" path="external/uefi-deps/Device-Binaries" remote="project-silicium" revision="8a0af9f69b01d126f016753f8909bf2d5b4ed3b0" clone-depth="1" />
   <project name="mu_plus" path="external/uefi-deps/mu_plus" remote="microsoft" revision="b8d46c71610318e36a661819e1e3c0b8bdda413a" upstream="refs/tags/v2026080000.0.0" clone-depth="1" />
   <project name="mu_oem_sample" path="external/uefi-deps/mu_oem_sample" remote="microsoft" revision="b70b4b7bb02c43bf9db2172dfb3ed0457e2361d6" upstream="refs/tags/v2026080000.0.0" clone-depth="1" />

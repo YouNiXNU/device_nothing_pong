@@ -178,7 +178,7 @@ kits = ["external/kits"]
 refer = ["external/refer"]
 
 [product.releases.macos27.legacy_adapter.device_symlink_dir_contents]
-drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm8475/drivers"]
+drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm8475/drivers", "device/nothing/pong/drivers"]
 
 [product.releases.macos27.legacy_adapter.symlink_maps]
 "components.toml" = "external/unixnu/components.toml"
@@ -309,7 +309,7 @@ firmware_packages = [
 "SecurityPkg/DeviceSecurity/SpdmLib/libspdm" = "external/edk2-deps/libspdm"
 
 [product.releases.macos27.package.device_symlink_dir_contents]
-drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm8475/drivers"]
+drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm8475/drivers", "device/nothing/pong/drivers"]
 
 [product.releases.macos27.package.symlink_maps]
 "components.toml" = "external/unixnu/components.toml"

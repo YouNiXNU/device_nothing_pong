@@ -21,7 +21,7 @@ Until the following pull requests merge, use `manifests/pong-standalone.xml` (ad
 | --- | --- | --- | --- |
 | `YouNiXNU/build` | [#1](https://github.com/YouNiXNU/build/pull/1) | `0757820a5583fc919f88e50adfe737774d335d05` | Accept `grub` `boot_menu_theme` and bundle disposable `unixnu` GRUB/arm64e/ADT/NativeMetal overlay patches (no `UniXNU` PR/fork needed) |
 | `Chengdong-Yu/UniXNU-pong` | [#6](https://github.com/Chengdong-Yu/UniXNU-pong/pull/6) / [#7](https://github.com/Chengdong-Yu/UniXNU-pong/pull/7) (merged) | `ee0038f967c3ac83ebe11e7ee1d5511938a2f635` | Flat `ethernet-celluar-common` mount, `XNU_PONG_CELLULAR=0`, `PONG_SLPI_DIR`, `PONG_IRIS_DEPS`, `lp-sip0 = 2`, NPU updates |
-| `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) | `0956dea0a31cd4e20a161aef40ad0f1738c76b77` | 256 MiB initrd cap and modem/RMTFS reservations |
+| `Chengdong-Yu/uefi-pong` | [#7](https://github.com/Chengdong-Yu/uefi-pong/pull/7) (merged) | `af5f6927f756cca180b9cbe73c4785d1ffc374e5` | 256 MiB initrd cap, modem/RMTFS reservations, and Menu.c key-drain/debounce |
 | `YouNiXNU/kernel_common` | [#1](https://github.com/YouNiXNU/kernel_common/pull/1) (optional) | `829e086c` default | Generic Linux cross-build patches; default `829e086c` already builds Pong |
 
 ## Layout
@@ -39,6 +39,7 @@ Until the following pull requests merge, use `manifests/pong-standalone.xml` (ad
 | `patches/xnu-12377/` | 56 device-specific XNU patches and `series.toml` |
 | `patches/drivers/ArmCpu/` | Declarative CoW patch (`PongCpuPolicy.h`, 64 SPI slots, IRQ storm guard) |
 | `patches/drivers/DarwinBoot/` | Declarative CoW patch (`PongUsbOwnership.h`, boot handoff and DMA) |
+| `drivers/PongPower/` | Pong board power/platform resources driver (overrides `external/unixnu-pong/drivers/PongPower`, adds `pong_rpmh_lock()`/`unlock()`) |
 | `local_manifests/` | Additive overlays for `default.xml` (`pong.xml`, `pong-kernel.xml`) |
 | `manifests/pong-standalone.xml` | Complete standalone manifest pinning all open PR SHAs for fresh GitHub-only sync |
 
