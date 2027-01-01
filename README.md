@@ -100,4 +100,4 @@ m -j16 kernel
 
 ## License
 
-BSD-2-Clause-Patent. See [LICENSE](LICENSE). Imported files and patches under `patches/` keep their original licenses and authorship notices. Cellular Ethernet (`external/drivers/EthernetCellular`) is licensed separately under AGPL-3.0-only.
+BSD-2-Clause-Patent. See [LICENSE](LICENSE). Imported files and patches under `patches/` keep their original licenses and authorship notices. Cellular Ethernet (`YouNiXNU/ethernet-celluar-common`, mounted at `external/drivers/EthernetCellular`) is licensed separately under AGPL-3.0-only.

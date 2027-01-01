@@ -41,12 +41,12 @@
       revision="65d35d8c56db2b0add665b8443284c1bd62c4a87"
       upstream="feat/younixnu-pong-build" />
 
-  <!-- EthernetCellular (AGPL-3.0-only, standalone non-nested mount) -->
+  <!-- YouNiXNU/ethernet-celluar-common (AGPL-3.0-only, standalone non-nested mount) -->
   <project
-      name="EthernetCellular"
+      name="ethernet-celluar-common"
       path="external/drivers/EthernetCellular"
-      remote="chengdong"
-      revision="a7533741a847d7a18b1546452c82338a0d5e67d6"
+      remote="younixnu"
+      revision="c0504524e13c92a4ffd79130d51066f2d2a78054"
       upstream="main" />
 
   <!-- Required UniXNU driver repositories (flat non-nested mounts) -->

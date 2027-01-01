@@ -100,4 +100,4 @@ m -j16 kernel
 
 ## 许可证
 
-BSD-2-Clause-Patent，详见 [LICENSE](LICENSE)。`patches/` 下导入的补丁保留原始许可证与作者声明；蜂窝以太网模块（`external/drivers/EthernetCellular`）独立采用 AGPL-3.0-only。
+BSD-2-Clause-Patent，详见 [LICENSE](LICENSE)。`patches/` 下导入的补丁保留原始许可证与作者声明；蜂窝以太网模块（`YouNiXNU/ethernet-celluar-common`，挂载于 `external/drivers/EthernetCellular`）独立采用 AGPL-3.0-only。
