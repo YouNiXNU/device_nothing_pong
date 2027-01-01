@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+# Copyright (C) 2026 The YouNiXNU Project
+
+schema_version = 1
+
+[variant]
+name = "no-cellular"
+extends = "global:reference"
+description = "Disable optional EthernetCellular modem archive and pong_modem=1 boot arg"
+
+[kernel]
+archive_order = { remove = ["build-pong-macos-cellular.py --skip-userland"] }
+boot_args = { remove = ["pong_modem=1"] }

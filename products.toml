@@ -176,7 +176,7 @@ kits = ["external/kits"]
 refer = ["external/refer"]
 
 [product.releases.macos27.legacy_adapter.device_symlink_dir_contents]
-drivers = ["external/drivers", "external/unixnu-pong/drivers"]
+drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm8475/drivers"]
 
 [product.releases.macos27.legacy_adapter.symlink_maps]
 "components.toml" = "external/unixnu/components.toml"
@@ -187,6 +187,7 @@ drivers = ["external/drivers", "external/unixnu-pong/drivers"]
 
 [product.releases.macos27.legacy_adapter.driver_patches]
 "drivers/ArmCpu" = ["patches/drivers/ArmCpu/0001-pong-armcpu-policy-and-spi-guard.patch"]
+"drivers/QcomIris" = ["hardware/qcom/sm8475/patches/drivers/QcomIris/0001-sm8475-iris2-vpu20-support.patch"]
 
 [product.releases.macos27.legacy_adapter.bootstrap_env]
 XNU_BOOT_PROGRESS = "0"
@@ -263,7 +264,7 @@ ramdisk_max_bytes = 117440512
 ramdisk_compression = "uefi-chunks"
 embed_ramdisk_in_kernel = true
 header_version = 4
-boot_menu_theme = "oc-like"
+boot_menu_theme = "grub"
 uefi_dsc = "Platforms/Nothing/pongPkg/pong.dsc"
 uefi_config = "pong"
 uefi_fd_template = "Build/pongPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
@@ -303,7 +304,7 @@ firmware_packages = [
 "SecurityPkg/DeviceSecurity/SpdmLib/libspdm" = "external/edk2-deps/libspdm"
 
 [product.releases.macos27.package.device_symlink_dir_contents]
-drivers = ["external/drivers", "external/unixnu-pong/drivers"]
+drivers = ["external/drivers", "external/unixnu-pong/drivers", "hardware/qcom/sm8475/drivers"]
 
 [product.releases.macos27.package.symlink_maps]
 "components.toml" = "external/unixnu/components.toml"
